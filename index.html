@@ -4,1106 +4,245 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>1º Bolão de Confraternização • Play Delas Beach Tennis</title>
-  <!-- Fontes oficiais com fallback seguro de sistema -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --pink: #C2185B;
-      --pink-mid: #D81B60;
-      --pink-bright: #E91E63;
-      --pink-soft: #FCE4EC;
-      --pink-border: #F48FB1;
-
-      --gold: #C89328;
-      --gold-dark: #B8860B;
-      --gold-bright: #F2A93B;
-      --gold-soft: #FEF3C7;
-      --gold-border: #E8C57B;
-
-      --bg: #FDF6EE;
-      --bg-warm: #F8E9D8;
-      --card: #FFFFFF;
-      --border: #EEDBC4;
-
-      --text: #2B1D24;
-      --muted: #5D4350;
-
-      --lime-bg: #ECFCCB;
-      --lime-text: #4D7C0F;
-      --lime-border: #BEF264;
-
-      --q1-bg: #FCE4EC;
-      --q1-text: #AD1457;
-      --q1-border: #F48FB1;
-
-      --q2-bg: #FEF3C7;
-      --q2-text: #9A3412;
-      --q2-border: #FCD34D;
-
-      --warn-bg: #FFFBEB;
-      --warn-text: #B45309;
-      --warn-border: #FCD34D;
-
-      --err-bg: #FEF2F2;
-      --err-text: #B91C1C;
-      --err-border: #FCA5A5;
-
-      --cloud-bg: #EFF6FF;
-      --cloud-text: #1D4ED8;
-      --cloud-border: #BFDBFE;
-
-      --radius: 18px;
-      --radius-sm: 12px;
-      --shadow: 0 8px 24px rgba(43, 29, 36, 0.08);
-      --shadow-sm: 0 2px 10px rgba(43, 29, 36, 0.05);
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 12% 0%, rgba(252, 228, 236, 0.85) 0%, transparent 42%),
-        radial-gradient(circle at 88% 5%, rgba(254, 243, 199, 0.8) 0%, transparent 45%),
-        var(--bg);
-      min-height: 100vh;
-      padding-bottom: 42px;
-    }
-
-    .tabular { font-variant-numeric: tabular-nums; }
-    .hidden { display: none !important; }
-
-    /* ================= HERO ================= */
-    .hero {
-      position: relative;
-      text-align: center;
-      padding: 18px 14px 16px;
-      background: linear-gradient(155deg, #F5E6F0 0%, #FDE9D8 45%, #F9E0BA 100%);
-      border-bottom: 3px solid var(--pink);
-      box-shadow: 0 4px 18px rgba(194, 24, 91, 0.09);
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: -6px;
-      height: 3px;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold-bright), var(--pink-bright), var(--gold-bright), var(--gold-dark));
-    }
-
-    .hero-inner { max-width: 1120px; margin: 0 auto; }
-
-    .logo-svg {
-      width: 78px;
-      height: 78px;
-      filter: drop-shadow(0 4px 10px rgba(194, 24, 91, 0.18));
-    }
-
-    .brand-name {
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.18em;
-      color: var(--pink);
-      margin-top: 4px;
-    }
-
-    .brand-meta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--gold-dark);
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .arena-tag {
-      background: var(--gold-dark);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-    }
-
-    .hero h1 {
-      margin: 8px 0 4px;
-      font-family: "Great Vibes", "Playfair Display", Georgia, serif;
-      font-size: clamp(32px, 7.5vw, 48px);
-      font-weight: 400;
-      line-height: 1.08;
-      color: var(--pink);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
-    .hero-sub {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .hero-progress {
-      max-width: 440px;
-      margin: 0 auto;
-    }
-
-    .hp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
-
-    .hp-track {
-      height: 9px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(200, 147, 40, 0.35);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .hp-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--pink) 0%, var(--gold-bright) 68%, #84CC16 100%);
-      transition: width 0.35s ease;
-    }
-
-    /* ================= BARRA DE STATUS DA NUVEM ================= */
-    .cloud-bar {
-      background: rgba(255, 255, 255, 0.92);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 12px;
-    }
-
-    .cloud-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .cloud-state {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .cloud-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #9CA3AF;
-      flex: 0 0 auto;
-    }
-    .cloud-dot.online { background: #65A30D; box-shadow: 0 0 0 3px rgba(101, 163, 13, 0.2); }
-    .cloud-dot.dirty { background: #D97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2); }
-
-    .cloud-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .pill-btn:active { transform: scale(0.96); }
-    .pill-btn.mode-read {
-      background: #F5F3F4;
-      color: var(--muted);
-      border-color: #D8C7CE;
-    }
-    .pill-btn.mode-admin {
-      background: var(--pink);
-      color: #fff;
-      border-color: var(--pink);
-    }
-
-    .notice-banner {
-      max-width: 1120px;
-      margin: 10px auto 0;
-      padding: 9px 13px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, var(--gold-soft), #FFF5F8);
-      border: 1px solid var(--gold-border);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .draft-banner {
-      max-width: 1120px;
-      margin: 10px auto 0;
-      padding: 10px 13px;
-      border-radius: 12px;
-      background: var(--warn-bg);
-      border: 1.5px solid var(--warn-border);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--warn-text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* ================= CONTAINER & ABAS STICKY ================= */
-    .tabs-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(253, 246, 238, 0.94);
-      backdrop-filter: blur(8px);
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tabs {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 5px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 9px 4px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      transition: all 0.16s ease;
-    }
-    .tab-btn .ico { font-size: 16px; line-height: 1; }
-    .tab-btn.active {
-      background: var(--pink);
-      color: #fff;
-      box-shadow: 0 3px 10px rgba(194, 24, 91, 0.28);
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 12px 24px;
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ================= PRÓXIMOS NAS QUADRAS ================= */
-    .next-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 520px) {
-      .next-grid { grid-template-columns: 1fr; }
-    }
-
-    .next-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-      box-shadow: var(--shadow-sm);
-      text-align: left;
-      font-family: inherit;
-      color: var(--text);
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-    .next-card:active { transform: scale(0.98); }
-    .next-card.q1 { border-left: 5px solid var(--pink); }
-    .next-card.q2 { border-left: 5px solid var(--gold-bright); }
-
-    .next-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-    }
-    .next-card.q1 .next-top { color: var(--q1-text); }
-    .next-card.q2 .next-top { color: var(--q2-text); }
-
-    .next-teams { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
-    .next-sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 3px; }
-
-    /* ================= FILTROS ================= */
-    .filters {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-    .filters::-webkit-scrollbar { display: none; }
-
-    .chip {
-      flex: 0 0 auto;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 13px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-
-    /* ================= SEÇÕES & CARDS DE JOGO ================= */
-    .stage-title {
-      margin: 16px 0 9px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, rgba(252,228,236,0.92), rgba(254,243,199,0.72));
-      border-left: 4px solid var(--gold-dark);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 11px;
-    }
-    @media (min-width: 780px) {
-      .games-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .game-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .game-card.done { border-color: var(--lime-border); }
-    .game-card.warn { border-color: var(--warn-border); }
-    .game-card.err { border-color: var(--err-border); }
-    .game-card.pulse {
-      outline: 3px solid var(--pink);
-      box-shadow: 0 0 0 6px rgba(194, 24, 91, 0.14);
-    }
-
-    .g-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 9px;
-    }
-
-    .g-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-
-    .b-num {
-      background: var(--text);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 7px;
-    }
-
-    .b-court {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      text-transform: uppercase;
-    }
-    .b-court.q1 { background: var(--q1-bg); color: var(--q1-text); border-color: var(--q1-border); }
-    .b-court.q2 { background: var(--q2-bg); color: var(--q2-text); border-color: var(--q2-border); }
-
-    .b-pdf {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--muted);
-      background: rgba(43, 29, 36, 0.06);
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
-    .b-phase {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--gold-dark);
-    }
-
-    .g-note {
-      font-size: 11px;
-      color: var(--muted);
-      background: #FFF9F2;
-      border: 1px dashed var(--gold-border);
-      border-radius: 8px;
-      padding: 4px 8px;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .team-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: #FDF8F3;
-      border: 1px solid transparent;
-      margin-bottom: 6px;
-    }
-    .team-row.winner {
-      background: #FFF0F6;
-      border-color: var(--pink-border);
-    }
-
-    .team-info { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
-    .team-name { font-size: 14px; font-weight: 800; color: var(--text); word-break: break-word; }
-    .team-name.ph { font-size: 12.5px; font-weight: 600; font-style: italic; color: var(--muted); }
-
-    .win-badge {
-      background: var(--pink);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    .tb-tag {
-      background: var(--lime-bg);
-      color: var(--lime-text);
-      border: 1px solid var(--lime-border);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 6px;
-    }
-
-    .score-display {
-      min-width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: #fff;
-      border: 1.5px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .team-row.winner .score-display {
-      border-color: var(--pink);
-      color: var(--pink);
-    }
-
-    .stepper { display: flex; align-items: center; gap: 4px; }
-    .step-btn {
-      width: 36px;
-      height: 38px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      border-radius: 10px;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .step-btn:active:not(:disabled) { background: var(--pink-soft); transform: scale(0.94); }
-    .step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-
-    .score-in {
-      width: 42px;
-      height: 38px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      text-align: center;
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text);
-      background: #fff;
-    }
-    .score-in:focus { outline: none; border-color: var(--pink); }
-
-    /* ================= PAINEL TIE-BREAK ================= */
-    .tb-panel {
-      margin-top: 8px;
-      padding: 10px 11px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #FFFBEB 0%, #FCE4EC 100%);
-      border: 1.5px solid var(--gold-border);
-    }
-    .tb-head {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--pink);
-      margin-bottom: 7px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .tb-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-    .tb-btn {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 9px 6px;
-      border-radius: 10px;
-      cursor: pointer;
-      line-height: 1.25;
-    }
-    .tb-btn.active {
-      background: var(--pink);
-      color: #fff;
-      border-color: var(--pink);
-      box-shadow: 0 2px 8px rgba(194, 24, 91, 0.25);
-    }
-    .tb-pts {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-    .tb-in {
-      width: 48px;
-      height: 32px;
-      border: 1.5px solid var(--gold-border);
-      border-radius: 8px;
-      text-align: center;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      background: #fff;
-    }
-
-    .g-foot {
-      margin-top: 8px;
-      padding-top: 7px;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .status-pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
-    .status-pill.ok { background: var(--lime-bg); color: var(--lime-text); border-color: var(--lime-border); }
-    .status-pill.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
-    .status-pill.err { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
-    .status-pill.idle { background: #F5EFEA; color: var(--muted); border-color: var(--border); }
-
-    .g-explain {
-      width: 100%;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--warn-text);
-      line-height: 1.35;
-    }
-    .g-explain.err { color: var(--err-text); }
-
-    .btn-clear {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    /* ================= CLASSIFICAÇÃO ================= */
-    .standings-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 900px) {
-      .standings-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .group-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .group-head {
-      padding: 11px 13px;
-      background: linear-gradient(90deg, var(--pink-soft) 0%, var(--gold-soft) 100%);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .group-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
-
-    .table-wrap { overflow-x: auto; }
-    table.st { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    table.st th {
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      font-weight: 800;
-      padding: 8px 6px;
-      background: #FDF8F3;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-    }
-    table.st th:nth-child(2), table.st td:nth-child(2) { text-align: left; }
-    table.st td {
-      padding: 9px 6px;
-      text-align: center;
-      border-bottom: 1px solid rgba(238, 219, 196, 0.7);
-    }
-    table.st tr.qual { background: rgba(252, 228, 236, 0.48); }
-
-    .pos-dot {
-      display: inline-flex;
-      width: 22px; height: 22px;
-      align-items: center; justify-content: center;
-      border-radius: 50%;
-      font-size: 11px;
-      font-weight: 800;
-      background: rgba(43, 29, 36, 0.08);
-    }
-    tr.qual .pos-dot { background: var(--pink); color: #fff; }
-
-    .dest-chip {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      color: var(--q2-text);
-      border: 1px solid var(--gold-border);
-      margin-left: 5px;
-      white-space: nowrap;
-    }
-
-    .sg-pos { color: var(--lime-text); font-weight: 800; }
-    .sg-neg { color: var(--err-text); font-weight: 800; }
-
-    .group-note {
-      padding: 8px 12px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--warn-text);
-      background: var(--warn-bg);
-      border-top: 1px solid var(--warn-border);
-    }
-
-    /* ================= CHAVEAMENTO & PÓDIO ================= */
-    .podium {
-      background: linear-gradient(135deg, #FFF5F8 0%, #FFF8E1 100%);
-      border: 2px solid var(--gold-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-    .podium h3 {
-      margin: 0 0 12px;
-      font-family: "Playfair Display", Georgia, serif;
-      font-style: italic;
-      font-size: 24px;
-      color: var(--pink);
-    }
-    .podium-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    @media (max-width: 600px) { .podium-grid { grid-template-columns: 1fr; } }
-
-    .pod-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 10px;
-    }
-    .pod-card.first { border: 2px solid var(--gold-dark); background: #FFFDF4; }
-
-    .br-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .bracket-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      align-items: start;
-    }
-    @media (max-width: 820px) { .bracket-grid { grid-template-columns: 1fr; } }
-
-    .br-col h3 {
-      margin: 0 0 9px;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--pink);
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 7px 10px;
-      border-radius: 10px;
-    }
-
-    .br-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 11px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow-sm);
-    }
-    .br-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .br-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: #FDF8F3;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .br-row.win { background: var(--pink-soft); color: var(--pink); font-weight: 800; }
-    .br-score {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      min-width: 24px;
-      text-align: center;
-      padding: 1px 6px;
-      font-weight: 800;
-      font-size: 12px;
-    }
-    .br-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 4px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .link-edit {
-      border: none;
-      background: transparent;
-      color: var(--pink);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      padding: 2px 4px;
-      text-decoration: underline;
-    }
-
-    /* ================= NUVEM & REGRAS ================= */
-    .settings-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 820px) { .settings-grid { grid-template-columns: repeat(2, 1fr); } }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-    .panel.featured {
-      border: 2px solid var(--pink-border);
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFF8FB 100%);
-      grid-column: 1 / -1;
-    }
-    .panel h3 {
-      margin: 0 0 8px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--pink);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sync-status-box {
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      border: 1px solid transparent;
-    }
-    .sync-status-box.ok { background: var(--lime-bg); color: var(--lime-text); border-color: var(--lime-border); }
-    .sync-status-box.dirty { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
-    .sync-status-box.local { background: var(--cloud-bg); color: var(--cloud-text); border-color: var(--cloud-border); }
-
-    .field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .field input, .field textarea {
-      width: 100%;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--text);
-      background: #fff;
-    }
-    .field input:focus, .field textarea:focus { outline: none; border-color: var(--pink); }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 15px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s ease;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: var(--pink); color: #fff; box-shadow: 0 4px 12px rgba(194, 24, 91, 0.25); }
-    .btn-primary.big { width: 100%; padding: 13px 16px; font-size: 14px; }
-    .btn-gold { background: var(--gold-dark); color: #fff; }
-    .btn-soft { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
-    .btn-danger { background: var(--err-bg); color: var(--err-text); border: 1.5px solid var(--err-border); }
-
-    details.acc {
-      margin-top: 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #FDF8F3;
-      overflow: hidden;
-    }
-    details.acc summary {
-      padding: 10px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      color: var(--text);
-      list-style: none;
-    }
-    details.acc summary::-webkit-details-marker { display: none; }
-    details.acc .acc-body { padding: 0 12px 12px; font-size: 12.5px; line-height: 1.55; color: var(--text); }
-
-    pre.json-preview {
-      margin: 0;
-      background: #2B1D24;
-      color: #FCE4EC;
-      padding: 11px;
-      border-radius: 10px;
-      font-size: 11px;
-      overflow-x: auto;
-      max-height: 220px;
-    }
-
-    table.rules-tb { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
-    table.rules-tb th, table.rules-tb td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; }
-    table.rules-tb th { background: #FDF8F3; font-size: 10.5px; text-transform: uppercase; color: var(--muted); }
-
-    /* ================= TOAST & MODAL ================= */
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      z-index: 120;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      max-width: 92vw;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .toast.show { opacity: 1; }
-
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(43, 29, 36, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 130;
-    }
-    .modal-bg.open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 440px;
-      background: #fff;
-      border-radius: 20px;
-      padding: 20px;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
-    }
-    .modal-box h4 { margin: 0 0 8px; font-size: 17px; color: var(--pink); }
-    .modal-box p { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .modal-box textarea {
-      width: 100%;
-      min-height: 180px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      color: var(--text);
-      background: #FDF8F3;
-    }
-
-    /* ================= IMPRESSÃO LIMPA ================= */
+      --pink:#C2185B;--pink-mid:#D81B60;--pink-bright:#E91E63;--pink-soft:#FCE4EC;--pink-border:#F48FB1;
+      --gold:#C89328;--gold-dark:#B8860B;--gold-bright:#F2A93B;--gold-soft:#FEF3C7;--gold-border:#E8C57B;
+      --bg:#FDF6EE;--bg-warm:#F8E9D8;--card:#FFFFFF;--border:#EEDBC4;
+      --text:#2B1D24;--muted:#5D4350;
+      --lime-bg:#ECFCCB;--lime-text:#4D7C0F;--lime-border:#BEF264;
+      --q1-bg:#FCE4EC;--q1-text:#AD1457;--q1-border:#F48FB1;
+      --q2-bg:#FEF3C7;--q2-text:#9A3412;--q2-border:#FCD34D;
+      --warn-bg:#FFFBEB;--warn-text:#B45309;--warn-border:#FCD34D;
+      --err-bg:#FEF2F2;--err-text:#B91C1C;--err-border:#FCA5A5;
+      --cloud-bg:#EFF6FF;--cloud-text:#1D4ED8;--cloud-border:#BFDBFE;
+      --radius:18px;--radius-sm:12px;
+      --shadow:0 8px 24px rgba(43,29,36,0.08);--shadow-sm:0 2px 10px rgba(43,29,36,0.05);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+    html{scroll-behavior:smooth;}
+    body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 12% 0%,rgba(252,228,236,0.85) 0%,transparent 42%),radial-gradient(circle at 88% 5%,rgba(254,243,199,0.8) 0%,transparent 45%),var(--bg);min-height:100vh;padding-bottom:42px;}
+    .tabular{font-variant-numeric:tabular-nums;}
+    .hidden{display:none!important;}
+
+    /* HERO */
+    .hero{position:relative;text-align:center;padding:18px 14px 16px;background:linear-gradient(155deg,#F5E6F0 0%,#FDE9D8 45%,#F9E0BA 100%);border-bottom:3px solid var(--pink);box-shadow:0 4px 18px rgba(194,24,91,0.09);}
+    .hero::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:3px;background:linear-gradient(90deg,var(--gold-dark),var(--gold-bright),var(--pink-bright),var(--gold-bright),var(--gold-dark));}
+    .hero-inner{max-width:1120px;margin:0 auto;}
+    .logo-svg{width:78px;height:78px;filter:drop-shadow(0 4px 10px rgba(194,24,91,0.18));}
+    .brand-name{font-weight:800;font-size:13px;letter-spacing:0.18em;color:var(--pink);margin-top:4px;}
+    .brand-meta{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700;letter-spacing:0.06em;color:var(--gold-dark);text-transform:uppercase;margin-top:2px;}
+    .arena-tag{background:var(--gold-dark);color:#fff;padding:2px 8px;border-radius:999px;font-size:10px;letter-spacing:0.08em;}
+    .hero h1{margin:8px 0 4px;font-family:"Great Vibes","Playfair Display",Georgia,serif;font-size:clamp(32px,7.5vw,48px);font-weight:400;line-height:1.08;color:var(--pink);text-shadow:0 1px 0 rgba(255,255,255,0.85);}
+    .hero-sub{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:12px;}
+    .hero-progress{max-width:440px;margin:0 auto;}
+    .hp-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:5px;color:var(--text);}
+    .hp-track{height:9px;background:rgba(255,255,255,0.78);border:1px solid rgba(200,147,40,0.35);border-radius:999px;overflow:hidden;}
+    .hp-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--pink) 0%,var(--gold-bright) 68%,#84CC16 100%);transition:width 0.35s ease;}
+
+    /* BARRA DE STATUS DA NUVEM */
+    .cloud-bar{background:rgba(255,255,255,0.92);border-bottom:1px solid var(--border);padding:8px 12px;}
+    .cloud-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+    .cloud-state{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--text);}
+    .cloud-dot{width:9px;height:9px;border-radius:50%;background:#9CA3AF;flex:0 0 auto;}
+    .cloud-dot.online{background:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,0.2);animation:pulseDot 2s infinite;}
+    .cloud-dot.saving{background:#D97706;box-shadow:0 0 0 3px rgba(217,119,6,0.25);}
+    .cloud-dot.dirty{background:#EA580C;box-shadow:0 0 0 3px rgba(234,88,12,0.25);}
+    .cloud-dot.offline{background:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,0.2);}
+    @keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px rgba(22,163,74,0.22);}50%{box-shadow:0 0 0 6px rgba(22,163,74,0.08);}}
+    .cloud-actions{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;}
+    .pill-btn{border:1px solid var(--border);background:#fff;color:var(--text);font-family:inherit;font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:transform 0.12s ease,background 0.15s ease;}
+    .pill-btn:active{transform:scale(0.96);}
+    .pill-btn.mode-lock{background:#F5F3F4;color:var(--text);border-color:#D8C7CE;}
+    .pill-btn.mode-read{background:#FEF3C7;color:#92400E;border-color:#FCD34D;}
+    .pill-btn.mode-admin{background:var(--pink);color:#fff;border-color:var(--pink);}
+    .notice-banner{max-width:1120px;margin:10px auto 0;padding:9px 13px;border-radius:12px;background:linear-gradient(90deg,var(--gold-soft),#FFF5F8);border:1px solid var(--gold-border);font-size:12.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;}
+    .draft-banner{max-width:1120px;margin:10px auto 0;padding:10px 13px;border-radius:12px;background:var(--warn-bg);border:1.5px solid var(--warn-border);font-size:12px;font-weight:700;color:var(--warn-text);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    .draft-banner.err{background:var(--err-bg);border-color:var(--err-border);color:var(--err-text);}
+
+    /* ABAS STICKY */
+    .tabs-wrap{position:sticky;top:0;z-index:40;background:rgba(253,246,238,0.94);backdrop-filter:blur(8px);padding:8px 12px;border-bottom:1px solid var(--border);}
+    .tabs{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:5px;box-shadow:var(--shadow-sm);}
+    .tab-btn{border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:800;padding:9px 4px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all 0.16s ease;}
+    .tab-btn .ico{font-size:16px;line-height:1;}
+    .tab-btn.active{background:var(--pink);color:#fff;box-shadow:0 3px 10px rgba(194,24,91,0.28);}
+    .container{max-width:1120px;margin:0 auto;padding:14px 12px 24px;}
+    .tab-panel{display:none;}
+    .tab-panel.active{display:block;animation:fadeIn 0.18s ease;}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+    /* PRÓXIMOS NAS QUADRAS */
+    .next-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;}
+    @media (max-width:520px){.next-grid{grid-template-columns:1fr;}}
+    .next-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 12px;box-shadow:var(--shadow-sm);text-align:left;font-family:inherit;color:var(--text);cursor:pointer;transition:transform 0.14s ease,border-color 0.14s ease;}
+    .next-card:active{transform:scale(0.98);}
+    .next-card.q1{border-left:5px solid var(--pink);}
+    .next-card.q2{border-left:5px solid var(--gold-bright);}
+    .next-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;}
+    .next-card.q1 .next-top{color:var(--q1-text);}
+    .next-card.q2 .next-top{color:var(--q2-text);}
+    .next-teams{font-size:13.5px;font-weight:800;line-height:1.3;}
+    .next-sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px;}
+
+    /* FILTROS */
+    .filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none;}
+    .filters::-webkit-scrollbar{display:none;}
+    .chip{flex:0 0 auto;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;font-size:12px;font-weight:700;padding:8px 13px;border-radius:999px;cursor:pointer;}
+    .chip.active{background:var(--text);color:#fff;border-color:var(--text);}
+
+    /* CARDS DE JOGO */
+    .stage-title{margin:16px 0 9px;padding:7px 12px;border-radius:10px;background:linear-gradient(90deg,rgba(252,228,236,0.92),rgba(254,243,199,0.72));border-left:4px solid var(--gold-dark);display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;}
+    .games-grid{display:grid;grid-template-columns:1fr;gap:11px;}
+    @media (min-width:780px){.games-grid{grid-template-columns:repeat(2,1fr);}}
+    .game-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow-sm);transition:border-color 0.18s ease,box-shadow 0.18s ease;}
+    .game-card.done{border-color:var(--lime-border);}
+    .game-card.warn{border-color:var(--warn-border);}
+    .game-card.err{border-color:var(--err-border);}
+    .game-card.pulse{outline:3px solid var(--pink);box-shadow:0 0 0 6px rgba(194,24,91,0.14);}
+    .g-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px;}
+    .g-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+    .b-num{background:var(--text);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;}
+    .b-court{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid transparent;text-transform:uppercase;}
+    .b-court.q1{background:var(--q1-bg);color:var(--q1-text);border-color:var(--q1-border);}
+    .b-court.q2{background:var(--q2-bg);color:var(--q2-text);border-color:var(--q2-border);}
+    .b-pdf{font-size:10px;font-weight:700;color:var(--muted);background:rgba(43,29,36,0.06);padding:2px 6px;border-radius:6px;}
+    .b-phase{font-size:11.5px;font-weight:800;color:var(--gold-dark);}
+    .g-note{font-size:11px;color:var(--muted);background:#FFF9F2;border:1px dashed var(--gold-border);border-radius:8px;padding:4px 8px;margin-bottom:8px;font-weight:600;}
+    .team-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#FDF8F3;border:1px solid transparent;margin-bottom:6px;}
+    .team-row.winner{background:#FFF0F6;border-color:var(--pink-border);}
+    .team-info{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;}
+    .team-name{font-size:14px;font-weight:800;color:var(--text);word-break:break-word;}
+    .team-name.ph{font-size:12.5px;font-weight:600;font-style:italic;color:var(--muted);}
+    .win-badge{background:var(--pink);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;}
+    .tb-tag{background:var(--lime-bg);color:var(--lime-text);border:1px solid var(--lime-border);font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;}
+    .score-display{min-width:38px;height:38px;border-radius:10px;background:#fff;border:1.5px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--text);}
+    .team-row.winner .score-display{border-color:var(--pink);color:var(--pink);}
+    .stepper{display:flex;align-items:center;gap:4px;}
+    .step-btn{width:36px;height:38px;border:1px solid var(--border);background:#fff;color:var(--text);border-radius:10px;font-size:20px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+    .step-btn:active:not(:disabled){background:var(--pink-soft);transform:scale(0.94);}
+    .step-btn:disabled{opacity:0.35;cursor:not-allowed;}
+    .score-in{width:42px;height:38px;border:1.5px solid var(--border);border-radius:10px;text-align:center;font-family:inherit;font-size:17px;font-weight:800;color:var(--text);background:#fff;}
+    .score-in:focus{outline:none;border-color:var(--pink);}
+
+    /* PAINEL TIE-BREAK */
+    .tb-panel{margin-top:8px;padding:10px 11px;border-radius:12px;background:linear-gradient(135deg,#FFFBEB 0%,#FCE4EC 100%);border:1.5px solid var(--gold-border);}
+    .tb-head{font-size:12px;font-weight:800;color:var(--pink);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;}
+    .tb-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}
+    .tb-btn{border:1.5px solid var(--border);background:#fff;color:var(--text);font-family:inherit;font-size:11.5px;font-weight:800;padding:9px 6px;border-radius:10px;cursor:pointer;line-height:1.25;}
+    .tb-btn.active{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 2px 8px rgba(194,24,91,0.25);}
+    .tb-pts{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:700;}
+    .tb-in{width:48px;height:32px;border:1.5px solid var(--gold-border);border-radius:8px;text-align:center;font-family:inherit;font-size:16px;font-weight:800;background:#fff;}
+    .g-foot{margin-top:8px;padding-top:7px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+    .status-pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid transparent;}
+    .status-pill.ok{background:var(--lime-bg);color:var(--lime-text);border-color:var(--lime-border);}
+    .status-pill.warn{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border);}
+    .status-pill.err{background:var(--err-bg);color:var(--err-text);border-color:var(--err-border);}
+    .status-pill.idle{background:#F5EFEA;color:var(--muted);border-color:var(--border);}
+    .g-explain{width:100%;font-size:11px;font-weight:700;color:var(--warn-text);line-height:1.35;}
+    .g-explain.err{color:var(--err-text);}
+    .btn-clear{border:1px solid var(--border);background:#fff;color:var(--muted);font-family:inherit;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;cursor:pointer;}
+
+    /* CLASSIFICAÇÃO */
+    .standings-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+    @media (min-width:900px){.standings-grid{grid-template-columns:repeat(2,1fr);}}
+    .group-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);}
+    .group-head{padding:11px 13px;background:linear-gradient(90deg,var(--pink-soft) 0%,var(--gold-soft) 100%);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+    .group-head h3{margin:0;font-size:15px;font-weight:800;}
+    .table-wrap{overflow-x:auto;}
+    table.st{width:100%;border-collapse:collapse;font-size:12.5px;}
+    table.st th{font-size:10.5px;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);font-weight:800;padding:8px 6px;background:#FDF8F3;border-bottom:1px solid var(--border);text-align:center;}
+    table.st th:nth-child(2),table.st td:nth-child(2){text-align:left;}
+    table.st td{padding:9px 6px;text-align:center;border-bottom:1px solid rgba(238,219,196,0.7);}
+    table.st tr.qual{background:rgba(252,228,236,0.48);}
+    .pos-dot{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:50%;font-size:11px;font-weight:800;background:rgba(43,29,36,0.08);}
+    tr.qual .pos-dot{background:var(--pink);color:#fff;}
+    .dest-chip{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--gold-soft);color:var(--q2-text);border:1px solid var(--gold-border);margin-left:5px;white-space:nowrap;}
+    .sg-pos{color:var(--lime-text);font-weight:800;}
+    .sg-neg{color:var(--err-text);font-weight:800;}
+    .group-note{padding:8px 12px;font-size:11.5px;font-weight:700;color:var(--warn-text);background:var(--warn-bg);border-top:1px solid var(--warn-border);}
+
+    /* CHAVEAMENTO & PÓDIO */
+    .podium{background:linear-gradient(135deg,#FFF5F8 0%,#FFF8E1 100%);border:2px solid var(--gold-border);border-radius:var(--radius);padding:16px;text-align:center;box-shadow:var(--shadow);margin-bottom:14px;}
+    .podium h3{margin:0 0 12px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:24px;color:var(--pink);}
+    .podium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+    @media (max-width:600px){.podium-grid{grid-template-columns:1fr;}}
+    .pod-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 10px;}
+    .pod-card.first{border:2px solid var(--gold-dark);background:#FFFDF4;}
+    .br-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+    .bracket-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;}
+    @media (max-width:820px){.bracket-grid{grid-template-columns:1fr;}}
+    .br-col h3{margin:0 0 9px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--pink);background:#fff;border:1px solid var(--border);padding:7px 10px;border-radius:10px;}
+    .br-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:10px 11px;margin-bottom:10px;box-shadow:var(--shadow-sm);}
+    .br-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;font-weight:800;margin-bottom:6px;}
+    .br-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:#FDF8F3;font-size:12.5px;font-weight:700;margin-bottom:4px;}
+    .br-row.win{background:var(--pink-soft);color:var(--pink);font-weight:800;}
+    .br-score{background:#fff;border:1px solid var(--border);border-radius:6px;min-width:24px;text-align:center;padding:1px 6px;font-weight:800;font-size:12px;}
+    .br-foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:10.5px;font-weight:700;color:var(--muted);}
+    .link-edit{border:none;background:transparent;color:var(--pink);font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;padding:2px 4px;text-decoration:underline;}
+
+    /* NUVEM & REGRAS */
+    .settings-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+    @media (min-width:820px){.settings-grid{grid-template-columns:repeat(2,1fr);}}
+    .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm);}
+    .panel.featured{border:2px solid var(--pink-border);background:linear-gradient(180deg,#FFFFFF 0%,#FFF8FB 100%);grid-column:1 / -1;}
+    .panel h3{margin:0 0 8px;font-size:16px;font-weight:800;color:var(--pink);display:flex;align-items:center;gap:6px;}
+    .sync-status-box{padding:10px 12px;border-radius:12px;font-size:12.5px;font-weight:800;margin-bottom:12px;border:1px solid transparent;line-height:1.4;}
+    .sync-status-box.ok{background:var(--lime-bg);color:var(--lime-text);border-color:var(--lime-border);}
+    .sync-status-box.dirty{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-border);}
+    .sync-status-box.err{background:var(--err-bg);color:var(--err-text);border-color:var(--err-border);}
+    .sync-status-box.local{background:var(--cloud-bg);color:var(--cloud-text);border-color:var(--cloud-border);}
+    .auth-card{padding:11px 12px;border-radius:12px;background:#FDF8F3;border:1px solid var(--border);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    .auth-card strong{font-size:12.5px;color:var(--text);}
+    .auth-card small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;}
+    .field{margin-bottom:10px;}
+    .field label{display:block;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:4px;}
+    .field input,.field textarea{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 11px;font-family:inherit;font-size:16px;color:var(--text);background:#fff;}
+    .field input:disabled{background:#F5EFEA;color:var(--muted);cursor:not-allowed;}
+    .field input:focus,.field textarea:focus{outline:none;border-color:var(--pink);}
+    .pw-wrap{position:relative;}
+    .pw-wrap input{padding-right:44px;}
+    .pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:transparent;font-size:16px;cursor:pointer;padding:6px 8px;}
+    .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+    .btn{border:none;border-radius:12px;padding:11px 15px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform 0.12s ease;}
+    .btn:active:not(:disabled){transform:scale(0.97);}
+    .btn:disabled{opacity:0.45;cursor:not-allowed;}
+    .btn-primary{background:var(--pink);color:#fff;box-shadow:0 4px 12px rgba(194,24,91,0.25);}
+    .btn-primary.big{width:100%;padding:13px 16px;font-size:14px;}
+    .btn-gold{background:var(--gold-dark);color:#fff;}
+    .btn-soft{background:#fff;color:var(--text);border:1.5px solid var(--border);}
+    .btn-danger{background:var(--err-bg);color:var(--err-text);border:1.5px solid var(--err-border);}
+    details.acc{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:#FDF8F3;overflow:hidden;}
+    details.acc summary{padding:10px 12px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--text);list-style:none;}
+    details.acc summary::-webkit-details-marker{display:none;}
+    details.acc .acc-body{padding:0 12px 12px;font-size:12.5px;line-height:1.55;color:var(--text);}
+    pre.json-preview{margin:0;background:#2B1D24;color:#FCE4EC;padding:11px;border-radius:10px;font-size:11px;overflow-x:auto;max-height:220px;}
+    table.rules-tb{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;}
+    table.rules-tb th,table.rules-tb td{border:1px solid var(--border);padding:7px 8px;text-align:left;}
+    table.rules-tb th{background:#FDF8F3;font-size:10.5px;text-transform:uppercase;color:var(--muted);}
+
+    /* TOAST & MODAL */
+    .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:opacity 0.25s ease;max-width:92vw;text-align:center;box-shadow:var(--shadow);}
+    .toast.show{opacity:1;}
+    .modal-bg{position:fixed;inset:0;background:rgba(43,29,36,0.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:130;}
+    .modal-bg.open{display:flex;}
+    .modal-box{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:20px;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,0.22);}
+    .modal-box h4{margin:0 0 8px;font-size:17px;color:var(--pink);}
+    .modal-box p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.45;}
+    .modal-box textarea{width:100%;min-height:180px;border:1.5px solid var(--border);border-radius:12px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--text);background:#FDF8F3;}
+    .login-err{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--err-bg);border:1px solid var(--err-border);color:var(--err-text);font-size:12px;font-weight:700;line-height:1.35;}
+
+    /* IMPRESSÃO LIMPA */
     @media print {
-      body { background: #fff !important; padding-bottom: 0; }
-      .cloud-bar, .tabs-wrap, .next-grid, .filters, .br-toolbar, .link-edit, .btn-clear, .stepper, .draft-banner, .toast, .modal-bg, #tab-regras, #tab-jogos { display: none !important; }
-      #tab-classificacao, #tab-chaveamento { display: block !important; margin-bottom: 18px; page-break-inside: avoid; }
-      .hero { background: #fff !important; border-bottom: 2px solid var(--pink); box-shadow: none; padding: 10px 0; }
-      .hero::after { display: none; }
-      .group-card, .br-card, .podium { box-shadow: none !important; break-inside: avoid; }
-      .bracket-grid { grid-template-columns: repeat(3, 1fr); }
+      body{background:#fff!important;padding-bottom:0;}
+      .cloud-bar,.tabs-wrap,.next-grid,.filters,.br-toolbar,.link-edit,.btn-clear,.stepper,.draft-banner,.toast,.modal-bg,#tab-nuvem,#tab-jogos{display:none!important;}
+      #tab-classificacao,#tab-chaveamento{display:block!important;margin-bottom:18px;page-break-inside:avoid;}
+      .hero{background:#fff!important;border-bottom:2px solid var(--pink);box-shadow:none;padding:10px 0;}
+      .hero::after{display:none;}
+      .group-card,.br-card,.podium{box-shadow:none!important;break-inside:avoid;}
+      .bracket-grid{grid-template-columns:repeat(3,1fr);}
     }
   </style>
 </head>
@@ -1122,33 +261,21 @@
         </defs>
         <circle cx="60" cy="60" r="56" fill="url(#sunDisc)" stroke="#C2185B" stroke-width="3.5" />
         <circle cx="60" cy="60" r="50" fill="none" stroke="#C89328" stroke-width="1.5" stroke-dasharray="3 2" />
-        <!-- 3 estrelas douradas -->
         <path d="M45 21 l1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.6-3 1.6.6-3.2-2.4-2.3 3.3-.5z" fill="#C89328" />
         <path d="M60 14 l1.8 3.6 4 .6-2.9 2.8.7 3.9-3.6-1.9-3.6 1.9.7-3.9-2.9-2.8 4-.6z" fill="#E91E63" />
         <path d="M75 21 l1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.6-3 1.6.6-3.2-2.4-2.3 3.3-.5z" fill="#C89328" />
-        <!-- Raquete esquerda -->
         <g transform="rotate(-34 60 62)">
           <rect x="56" y="70" width="8" height="24" rx="3" fill="#9E1349" />
           <ellipse cx="60" cy="48" rx="14" ry="18" fill="#FCE4EC" stroke="#C2185B" stroke-width="4" />
-          <circle cx="56" cy="43" r="1.6" fill="#C2185B" />
-          <circle cx="60" cy="43" r="1.6" fill="#C2185B" />
-          <circle cx="64" cy="43" r="1.6" fill="#C2185B" />
-          <circle cx="56" cy="50" r="1.6" fill="#C2185B" />
-          <circle cx="60" cy="50" r="1.6" fill="#C2185B" />
-          <circle cx="64" cy="50" r="1.6" fill="#C2185B" />
+          <circle cx="56" cy="43" r="1.6" fill="#C2185B" /><circle cx="60" cy="43" r="1.6" fill="#C2185B" /><circle cx="64" cy="43" r="1.6" fill="#C2185B" />
+          <circle cx="56" cy="50" r="1.6" fill="#C2185B" /><circle cx="60" cy="50" r="1.6" fill="#C2185B" /><circle cx="64" cy="50" r="1.6" fill="#C2185B" />
         </g>
-        <!-- Raquete direita -->
         <g transform="rotate(34 60 62)">
           <rect x="56" y="70" width="8" height="24" rx="3" fill="#92400E" />
           <ellipse cx="60" cy="48" rx="14" ry="18" fill="#FEF3C7" stroke="#C89328" stroke-width="4" />
-          <circle cx="56" cy="43" r="1.6" fill="#C89328" />
-          <circle cx="60" cy="43" r="1.6" fill="#C89328" />
-          <circle cx="64" cy="43" r="1.6" fill="#C89328" />
-          <circle cx="56" cy="50" r="1.6" fill="#C89328" />
-          <circle cx="60" cy="50" r="1.6" fill="#C89328" />
-          <circle cx="64" cy="50" r="1.6" fill="#C89328" />
+          <circle cx="56" cy="43" r="1.6" fill="#C89328" /><circle cx="60" cy="43" r="1.6" fill="#C89328" /><circle cx="64" cy="43" r="1.6" fill="#C89328" />
+          <circle cx="56" cy="50" r="1.6" fill="#C89328" /><circle cx="60" cy="50" r="1.6" fill="#C89328" /><circle cx="64" cy="50" r="1.6" fill="#C89328" />
         </g>
-        <!-- Bolinha -->
         <circle cx="60" cy="34" r="6.5" fill="#DCE735" stroke="#fff" stroke-width="1.5" />
         <path d="M54.5 32 Q60 36 65.5 32" fill="none" stroke="#fff" stroke-width="1.3" />
         <path d="M16 86 Q38 78 60 86 T104 86 A50 50 0 0 1 16 86 Z" fill="rgba(200,147,40,0.3)" />
@@ -1170,24 +297,24 @@
     </div>
   </header>
 
-  <!-- BARRA DE STATUS DA NUVEM -->
+  <!-- BARRA DE STATUS EM TEMPO REAL -->
   <div class="cloud-bar">
     <div class="cloud-inner">
       <div class="cloud-state">
         <span id="cloud-dot" class="cloud-dot"></span>
-        <span id="cloud-label">📱 Modo local</span>
+        <span id="cloud-label">Conectando ao placar ao vivo...</span>
       </div>
       <div class="cloud-actions">
         <button type="button" class="pill-btn" onclick="refreshFromCloud(true)">↻ Atualizar</button>
-        <button id="mode-pill" type="button" class="pill-btn mode-admin" onclick="toggleMode()">✏️ Organização</button>
+        <button id="mode-pill" type="button" class="pill-btn mode-lock" onclick="onModePillClick()">🔒 Organização</button>
       </div>
     </div>
     <div id="notice-banner" class="notice-banner hidden"></div>
     <div id="draft-banner" class="draft-banner hidden">
-      <span id="draft-text">⚠️ Você tem alterações locais não publicadas.</span>
+      <span id="draft-text">⚠️ Há alterações ainda não enviadas para a nuvem.</span>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" class="pill-btn" style="background:var(--pink);color:#fff;border-color:var(--pink);" onclick="copyPlacaresJson()">📋 Copiar placares.json</button>
-        <button type="button" class="pill-btn" onclick="askDiscardDraft()">Puxar da nuvem (descartar)</button>
+        <button type="button" class="pill-btn" style="background:var(--pink);color:#fff;border-color:var(--pink);" onclick="retryCloudSave()">↻ Enviar agora</button>
+        <button type="button" class="pill-btn" onclick="askDiscardDraft()">Descartar e recarregar</button>
       </div>
     </div>
   </div>
@@ -1198,7 +325,7 @@
       <button type="button" class="tab-btn active" data-tab="jogos"><span class="ico">🎾</span><span>Jogos</span></button>
       <button type="button" class="tab-btn" data-tab="classificacao"><span class="ico">📊</span><span>Classificação</span></button>
       <button type="button" class="tab-btn" data-tab="chaveamento"><span class="ico">🏆</span><span>Chaveamento</span></button>
-      <button type="button" class="tab-btn" data-tab="nuvem"><span class="ico">☁️</span><span>Nuvem & Regras</span></button>
+      <button type="button" class="tab-btn" data-tab="nuvem"><span class="ico">☁️</span><span>Ao Vivo & Regras</span></button>
     </nav>
   </div>
 
@@ -1231,61 +358,36 @@
       <div id="bracket-grid" class="bracket-grid"></div>
     </section>
 
-    <!-- ABA 4: NUVEM & REGRAS -->
+    <!-- ABA 4: AO VIVO & REGRAS -->
     <section id="tab-nuvem" class="tab-panel">
       <div class="settings-grid">
-        <!-- Card Principal de Publicação -->
         <div class="panel featured">
-          <h3>☁️ Publicar no GitHub (placares.json)</h3>
-          <div id="sync-box" class="sync-status-box local">📱 Modo local — ainda não encontramos um placares.json online.</div>
+          <h3>☁️ Placar em Tempo Real (Firebase)</h3>
+          <div id="sync-box" class="sync-status-box local">Conectando ao banco de dados em tempo real...</div>
+
+          <div class="auth-card">
+            <div>
+              <strong id="auth-title">Modo Público (somente leitura)</strong>
+              <small id="auth-sub">Todas as jogadoras acompanham os placares ao vivo. Apenas a organização pode editar.</small>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btn-auth-login" type="button" class="btn btn-primary" onclick="openLoginModal()">🔒 Entrar como Organizadora</button>
+              <button id="btn-mode-toggle" type="button" class="btn btn-soft hidden" onclick="toggleMode()">👁️ Travar tela (Leitura)</button>
+              <button id="btn-auth-logout" type="button" class="btn btn-danger hidden" onclick="askLogout()">Sair da conta</button>
+            </div>
+          </div>
 
           <div class="field">
-            <label for="notice-input">Aviso rápido para o grupo (opcional — vai dentro do placares.json)</label>
-            <input id="notice-input" type="text" placeholder="Ex.: Rodada 2 encerrada! Pausa de 10 min para água." oninput="setNotice(this.value)" />
-          </div>
-
-          <div class="btn-row">
-            <button type="button" class="btn btn-primary big" onclick="copyPlacaresJson()">📋 Copiar placares.json</button>
+            <label for="notice-input">Aviso rápido para o grupo (salvo automaticamente ao vivo)</label>
+            <input id="notice-input" type="text" placeholder="Ex.: Rodada 2 encerrada! Pausa de 10 min para água." oninput="setNotice(this.value)" disabled />
           </div>
           <div class="btn-row">
-            <button type="button" class="btn btn-gold" onclick="downloadPlacaresJson()">⬇ Baixar placares.json</button>
-            <button type="button" class="btn btn-soft" onclick="refreshFromCloud(true)">↻ Puxar da nuvem agora</button>
-            <button type="button" class="btn btn-soft" onclick="openImportModal()">📂 Importar / Colar JSON</button>
-          </div>
-
-          <details class="acc">
-            <summary>▸ Como atualizar o placares.json no GitHub pelo celular (4 passos)</summary>
-            <div class="acc-body">
-              <ol style="margin:6px 0 0;padding-left:18px;">
-                <li>Toque em <strong>📋 Copiar placares.json</strong> acima.</li>
-                <li>Abra o repositório do bolão no <strong>GitHub</strong> pelo navegador do celular.</li>
-                <li>Toque no arquivo <strong><code>placares.json</code></strong> → ícone do <strong>lápis (Editar)</strong>. *(Se ainda não existir, toque em Add file → Create new file e nomeie como <code>placares.json</code>.)*</li>
-                <li>Apague o texto antigo, toque em <strong>Colar</strong> e confirme em <strong>Commit changes</strong>. Em 1–2 minutos todas já veem atualizado!</li>
-              </ol>
-            </div>
-          </details>
-
-          <details class="acc" ontoggle="if(this.open) updateJsonPreview()">
-            <summary>▸ Ver prévia do placares.json atual</summary>
-            <div class="acc-body">
-              <pre id="json-preview" class="json-preview"></pre>
-            </div>
-          </details>
-        </div>
-
-        <!-- Modo de Exibição -->
-        <div class="panel">
-          <h3>👁️ Modo de Exibição</h3>
-          <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.45;">
-            O <strong>Modo Leitura</strong> evita toques acidentais na tela quando as meninas ou o telão acompanham os jogos. A proteção real no link público é a <strong>sua conta do GitHub</strong> na hora de salvar o <code>placares.json</code>.
-          </p>
-          <div class="btn-row">
-            <button id="btn-mode-toggle" type="button" class="btn btn-primary" onclick="toggleMode()">Mudar para Modo Leitura</button>
-            <button type="button" class="btn btn-soft" onclick="copyAdminLink()">🔗 Copiar link da Organizadora (?admin=1)</button>
+            <button type="button" class="btn btn-gold" onclick="copyPublicLink()">📲 Copiar link do grupo (WhatsApp)</button>
+            <button type="button" class="btn btn-soft" onclick="copyAdminLink()">🔑 Copiar link da Organizadora (?admin=1)</button>
+            <button type="button" class="btn btn-soft" onclick="refreshFromCloud(true)">↻ Recarregar agora</button>
           </div>
         </div>
 
-        <!-- Regulamento Oficial -->
         <div class="panel">
           <h3>📋 Regulamento Oficial</h3>
           <table class="rules-tb">
@@ -1304,15 +406,30 @@
           </p>
         </div>
 
-        <!-- Testes e Manutenção -->
+        <div class="panel">
+          <h3>💾 Backup e Importação (opcional)</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.45;">
+            Os placares já salvam automaticamente na nuvem. Se quiser guardar uma cópia de segurança (JSON) no celular, use os botões abaixo:
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft" onclick="copyBackupJson()">📋 Copiar backup JSON</button>
+            <button type="button" class="btn btn-soft" onclick="downloadBackupJson()">⬇ Baixar backup.json</button>
+            <button id="btn-import-json" type="button" class="btn btn-soft" onclick="openImportModal()">📂 Importar / Colar JSON</button>
+          </div>
+          <details class="acc" ontoggle="if(this.open) updateJsonPreview()">
+            <summary>▸ Ver prévia dos dados atuais (JSON)</summary>
+            <div class="acc-body"><pre id="json-preview" class="json-preview"></pre></div>
+          </details>
+        </div>
+
         <div class="panel">
           <h3>🧪 Testes e Manutenção</h3>
           <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.45;">
-            Use a simulação para testar placares realistas (incluindo <strong>7×5</strong> e <strong>6×6 Tie-break</strong>) e conferir a classificação, o chaveamento e o pódio.
+            Disponível apenas quando conectada como organizadora. <strong>Atenção:</strong> como o placar é ao vivo, simular ou zerar atualiza para todas as jogadoras conectadas.
           </p>
           <div class="btn-row">
-            <button type="button" class="btn btn-gold" onclick="simulateTest()">🎲 Simular resultados (teste)</button>
-            <button type="button" class="btn btn-danger" onclick="askResetAll()">🗑️ Zerar placares</button>
+            <button id="btn-sim" type="button" class="btn btn-gold" onclick="askSimulateTest()" disabled>🎲 Simular resultados (teste)</button>
+            <button id="btn-reset" type="button" class="btn btn-danger" onclick="askResetAll()" disabled>🗑️ Zerar placares</button>
           </div>
         </div>
       </div>
@@ -1321,8 +438,34 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- MODAL LOGIN ORGANIZADORA -->
+  <div id="login-modal" class="modal-bg" role="dialog" aria-modal="true" onclick="onBackdropClick(event,'login-modal')">
+    <div class="modal-box">
+      <h4>🔒 Acesso da Organização</h4>
+      <p>Entre com o e-mail e a senha cadastrados no Firebase para lançar e editar os placares em tempo real.</p>
+      <form id="login-form" onsubmit="submitAdminLogin(event)">
+        <div class="field">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" autocomplete="email" inputmode="email" placeholder="seu-email@exemplo.com" required />
+        </div>
+        <div class="field">
+          <label for="login-pass">Senha</label>
+          <div class="pw-wrap">
+            <input id="login-pass" type="password" autocomplete="current-password" placeholder="Sua senha" required />
+            <button type="button" class="pw-toggle" onclick="togglePwVis()" aria-label="Mostrar ou ocultar senha">👁️</button>
+          </div>
+        </div>
+        <div id="login-error" class="login-err hidden"></div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-soft" onclick="closeModal('login-modal')">Cancelar</button>
+          <button id="login-submit" type="submit" class="btn btn-primary">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL CONFIRMAÇÃO -->
-  <div id="confirm-modal" class="modal-bg" role="dialog" aria-modal="true">
+  <div id="confirm-modal" class="modal-bg" role="dialog" aria-modal="true" onclick="onBackdropClick(event,'confirm-modal')">
     <div class="modal-box">
       <h4 id="cm-title">Confirmar</h4>
       <p id="cm-desc"></p>
@@ -1334,9 +477,9 @@
   </div>
 
   <!-- MODAL CÓPIA MANUAL FALLBACK -->
-  <div id="copy-modal" class="modal-bg" role="dialog" aria-modal="true">
+  <div id="copy-modal" class="modal-bg" role="dialog" aria-modal="true" onclick="onBackdropClick(event,'copy-modal')">
     <div class="modal-box">
-      <h4>📋 Copiar placares.json</h4>
+      <h4>📋 Copiar texto</h4>
       <p>Seu navegador bloqueou a cópia automática. Toque dentro da caixa abaixo, selecione tudo e copie:</p>
       <textarea id="copy-textarea" readonly></textarea>
       <div class="btn-row" style="justify-content:flex-end;">
@@ -1347,24 +490,27 @@
   </div>
 
   <!-- MODAL IMPORTAR / COLAR JSON -->
-  <div id="import-modal" class="modal-bg" role="dialog" aria-modal="true">
+  <div id="import-modal" class="modal-bg" role="dialog" aria-modal="true" onclick="onBackdropClick(event,'import-modal')">
     <div class="modal-box">
       <h4>📂 Importar / Colar JSON</h4>
-      <p>Escolha um arquivo <code>placares.json</code> do celular ou cole o texto abaixo:</p>
+      <p>Escolha um arquivo de backup <code>.json</code> ou cole o texto abaixo (será enviado ao vivo para a nuvem):</p>
       <div style="margin-bottom:8px;">
         <input id="import-file" type="file" accept="application/json,.json" onchange="handleImportFile(event)" style="font-size:12px;" />
       </div>
       <textarea id="import-textarea" placeholder='{ "version": 2, "matches": { ... } }'></textarea>
       <div class="btn-row" style="justify-content:flex-end;">
         <button type="button" class="btn btn-soft" onclick="closeModal('import-modal')">Cancelar</button>
-        <button type="button" class="btn btn-primary" onclick="applyImportText()">Importar dados</button>
+        <button type="button" class="btn btn-primary" onclick="applyImportText()">Importar e publicar</button>
       </div>
     </div>
   </div>
 
   <script>
-    const LS_DRAFT = 'playdelas_v2_draft';
-    const LS_REMOTE = 'playdelas_v2_remote';
+    const ADMIN_UIDS = ['4yNPZEPbbOPO40XStiP9k2Kaunh1'];
+    const LS_REMOTE = 'playdelas_fb_v1_remote';
+    const LS_PENDING = 'playdelas_fb_v1_pending';
+    const CLIENT_ID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    const URL_ADMIN = new URLSearchParams(window.location.search).get('admin') === '1';
 
     const GROUPS = {
       A: { name: 'Grupo A', court: 1, teams: ['Mavi / Alana', 'Júlia / Raysla', 'Ângela / Kamila', 'Mariana / Evellyn'] },
@@ -1374,7 +520,6 @@
     };
 
     const MATCHES = [
-      // Fase de Grupos (Ordem na Arena 01 -> 15)
       { id: 1,  pdf: 1,  court: 1, stage: 'group', group: 'A', phase: 'Grupo A', t1: 'Mavi / Alana', t2: 'Júlia / Raysla' },
       { id: 2,  pdf: 10, court: 2, stage: 'group', group: 'C', phase: 'Grupo C', t1: 'Maduh / Emanuela', t2: 'Aline / Ângela S.' },
       { id: 3,  pdf: 7,  court: 1, stage: 'group', group: 'B', phase: 'Grupo B', t1: 'Aclecia / Jheny', t2: 'Daisla / Inaria' },
@@ -1390,7 +535,6 @@
       { id: 13, pdf: 4,  court: 1, stage: 'group', group: 'A', phase: 'Grupo A', t1: 'Júlia / Raysla', t2: 'Mariana / Evellyn' },
       { id: 14, pdf: 5,  court: 1, stage: 'group', group: 'A', phase: 'Grupo A', t1: 'Mavi / Alana', t2: 'Mariana / Evellyn', note: 'Q2 livre se quiserem adiantar' },
       { id: 15, pdf: 6,  court: 1, stage: 'group', group: 'A', phase: 'Grupo A', t1: 'Júlia / Raysla', t2: 'Ângela / Kamila', note: 'Q2 livre se quiserem adiantar' },
-      // Eliminatórias (16 -> 23)
       { id: 16, pdf: 16, court: 1, stage: 'qf',    phase: 'Quartas',     src1: '1º lugar do Grupo A', src2: '2º lugar do Grupo B' },
       { id: 17, pdf: 17, court: 2, stage: 'qf',    phase: 'Quartas',     src1: '1º lugar do Grupo B', src2: '2º lugar do Grupo A' },
       { id: 18, pdf: 18, court: 1, stage: 'qf',    phase: 'Quartas',     src1: '1º lugar do Grupo C', src2: '2º lugar do Grupo D' },
@@ -1401,21 +545,18 @@
       { id: 23, pdf: 23, court: 1, stage: 'final', phase: 'FINAL',       src1: 'Vencedora do Jogo 20', src2: 'Vencedora do Jogo 21' }
     ];
 
-    const URL_ADMIN = new URLSearchParams(window.location.search).get('admin') === '1';
-
     let app = {
-      matches: {},
-      notice: '',
-      updatedAt: null,
-      dirty: false,
-      cloudOnline: false,
-      cloudUpdatedAt: null,
-      readOnly: false,
-      view: 'arena'
+      matches: {}, notice: '', updatedAt: null,
+      dirty: false, saving: false, saveError: '',
+      cloudOnline: false, cloudHasDoc: false, cloudUpdatedAt: null, cloudError: '',
+      fbReady: false, authResolved: false,
+      isAdmin: false, adminEmail: '', adminUid: '',
+      readOnly: true, view: 'arena'
     };
 
-    let confirmCb = null;
-    let resetStep = 0;
+    let confirmCb = null, resetStep = 0;
+    let saveTimer = null, saveInFlight = false, needsResave = false, writeSeq = 0;
+    let promptedAdminUrl = false;
 
     const pad2 = n => String(n).padStart(2, '0');
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
@@ -1426,127 +567,204 @@
       const clamp = (v, mx) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)))
         ? null : Math.max(0, Math.min(mx, Math.floor(Number(v))));
       return {
-        s1: clamp(raw.s1, 99),
-        s2: clamp(raw.s2, 99),
+        s1: clamp(raw.s1, 99), s2: clamp(raw.s2, 99),
         tbWinner: (raw.tbWinner === 1 || raw.tbWinner === 2) ? raw.tbWinner : null,
-        tb1: clamp(raw.tb1, 99),
-        tb2: clamp(raw.tb2, 99)
+        tb1: clamp(raw.tb1, 99), tb2: clamp(raw.tb2, 99)
       };
     }
 
-    function initEmptyMatches() {
-      MATCHES.forEach(m => { if (!app.matches[m.id]) app.matches[m.id] = emptyMatch(); });
-    }
+    function initEmptyMatches() { MATCHES.forEach(m => { if (!app.matches[m.id]) app.matches[m.id] = emptyMatch(); }); }
 
     function formatHHMM(iso) {
       if (!iso) return '--:--';
       const d = new Date(iso);
-      if (Number.isNaN(d.getTime())) return '--:--';
-      return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      return Number.isNaN(d.getTime()) ? '--:--' : pad2(d.getHours()) + ':' + pad2(d.getMinutes());
     }
 
     function buildPayload(isoTime) {
       const matches = {};
       MATCHES.forEach(m => {
         const x = app.matches[m.id] || emptyMatch();
-        matches[String(m.id)] = {
-          s1: x.s1,
-          s2: x.s2,
-          tbWinner: x.tbWinner,
-          tb1: x.tb1,
-          tb2: x.tb2
-        };
+        matches[String(m.id)] = { s1: x.s1, s2: x.s2, tbWinner: x.tbWinner, tb1: x.tb1, tb2: x.tb2 };
       });
       return {
         version: 2,
         event: '1º Bolão de Confraternização - Play Delas Beach Tennis',
         updatedAt: isoTime || app.updatedAt || new Date().toISOString(),
+        updatedBy: app.adminUid || null,
+        clientId: CLIENT_ID,
+        writeSeq,
         notice: app.notice || '',
         matches
       };
     }
 
-    function loadLocalDraft() {
-      try {
-        const raw = localStorage.getItem(LS_DRAFT);
-        if (!raw) return null;
-        const p = JSON.parse(raw);
-        return (p && typeof p === 'object') ? p : null;
-      } catch { return null; }
-    }
+    function saveRemoteCache(data) { try { localStorage.setItem(LS_REMOTE, JSON.stringify(data)); } catch {} }
+    function loadRemoteCache() { try { const r = localStorage.getItem(LS_REMOTE); return r ? JSON.parse(r) : null; } catch { return null; } }
+    function savePendingCache() { try { localStorage.setItem(LS_PENDING, JSON.stringify(buildPayload(app.updatedAt))); } catch {} }
+    function loadPendingCache() { try { const r = localStorage.getItem(LS_PENDING); return r ? JSON.parse(r) : null; } catch { return null; } }
+    function clearPendingCache() { try { localStorage.removeItem(LS_PENDING); } catch {} }
 
-    function saveLocalDraft() {
-      try {
-        localStorage.setItem(LS_DRAFT, JSON.stringify({
-          payload: buildPayload(app.updatedAt),
-          dirty: app.dirty
-        }));
-      } catch (e) { console.warn(e); }
-    }
-
-    function applyPayload(p, markDirty) {
+    function applyPayload(p) {
       if (!p || typeof p !== 'object') return;
       const src = p.matches || {};
-      MATCHES.forEach(m => {
-        app.matches[m.id] = normMatch(src[String(m.id)] || src[m.id]);
-      });
+      MATCHES.forEach(m => { app.matches[m.id] = normMatch(src[String(m.id)] || src[m.id]); });
       app.notice = typeof p.notice === 'string' ? p.notice : '';
-      app.updatedAt = p.updatedAt || new Date().toISOString();
-      app.dirty = Boolean(markDirty);
+      app.updatedAt = p.updatedAt || null;
       const ni = document.getElementById('notice-input');
-      if (ni) ni.value = app.notice;
+      if (ni && document.activeElement !== ni) ni.value = app.notice;
     }
 
-    function countChangesVsCloud() {
-      try {
-        const raw = localStorage.getItem(LS_REMOTE);
-        if (!raw) return MATCHES.filter(m => app.matches[m.id].s1 !== null || app.matches[m.id].s2 !== null).length;
-        const rem = JSON.parse(raw);
-        let diff = 0;
-        if ((rem.notice || '') !== (app.notice || '')) diff++;
-        MATCHES.forEach(m => {
-          const a = app.matches[m.id] || emptyMatch();
-          const b = normMatch((rem.matches || {})[String(m.id)]);
-          if (a.s1 !== b.s1 || a.s2 !== b.s2 || a.tbWinner !== b.tbWinner || a.tb1 !== b.tb1 || a.tb2 !== b.tb2) diff++;
-        });
-        return diff;
-      } catch { return 0; }
-    }
+    function canEditNow() { return app.isAdmin && !app.readOnly; }
 
-    /* ================= SINCRONIZAÇÃO COM placares.json ================= */
-    async function refreshFromCloud(manual = false) {
-      try {
-        const res = await fetch('./placares.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('404');
-        const data = await res.json();
-        if (!data || typeof data !== 'object' || !data.matches) throw new Error('Formato inválido');
-
-        app.cloudOnline = true;
+    /* ================= PONTE COM FIREBASE (TEMPO REAL) ================= */
+    function handleRemoteSnapshot(data, exists, meta) {
+      app.cloudOnline = true;
+      app.cloudError = '';
+      app.cloudHasDoc = Boolean(exists);
+      if (exists && data) {
+        if (meta && meta.hasPendingWrites && app.isAdmin) return;
+        if (data.clientId === CLIENT_ID && Number(data.writeSeq || 0) <= writeSeq && (app.dirty || saveInFlight)) return;
+        saveRemoteCache(data);
         app.cloudUpdatedAt = data.updatedAt || null;
-        try { localStorage.setItem(LS_REMOTE, JSON.stringify(data)); } catch {}
-
-        const draft = loadLocalDraft();
-        const hasLocalPending = Boolean(draft && draft.dirty);
-        if (hasLocalPending && !manual) {
-          applyPayload(draft.payload, true);
-        } else if (hasLocalPending && manual) {
-          // Mantém o rascunho; o usuário pode clicar em "Puxar da nuvem (descartar)"
-          toast('Você tem alterações locais não publicadas. Use "Puxar da nuvem (descartar)" se quiser substituí-las.');
-        } else {
-          applyPayload(data, false);
-          saveLocalDraft();
-          if (manual) toast('Placares atualizados da nuvem! (' + formatHHMM(data.updatedAt) + ')');
-        }
-
-        if (!URL_ADMIN && !manual) {
-          app.readOnly = true;
-        }
-      } catch {
-        app.cloudOnline = false;
-        if (manual) toast('Não encontramos placares.json online — seguindo em Modo local.');
+        if (!app.dirty && !saveInFlight) applyPayload(data);
       }
       renderAll();
     }
+
+    function handleRemoteError(err) {
+      console.warn('Firestore error:', err);
+      app.cloudOnline = false;
+      app.cloudError = err && err.code === 'permission-denied'
+        ? 'Permissão negada ao ler o banco. Confira as regras do Firestore.'
+        : 'Sem conexão com o tempo real — exibindo último placar salvo.';
+      renderAll();
+    }
+
+    function handleAuthChange(user) {
+      app.authResolved = true;
+      if (user && ADMIN_UIDS.includes(user.uid)) {
+        app.isAdmin = true;
+        app.adminEmail = user.email || 'Organizadora';
+        app.adminUid = user.uid;
+        app.readOnly = false;
+        const pend = loadPendingCache();
+        if (pend && pend.matches) {
+          applyPayload(pend);
+          app.dirty = true;
+          toast('Existem alterações pendentes neste aparelho. Toque em "Enviar agora".');
+        }
+      } else {
+        if (user && !ADMIN_UIDS.includes(user.uid)) {
+          toast('Esta conta não tem permissão de organizadora.');
+          if (window.__fb) window.__fb.signOut().catch(() => {});
+        }
+        app.isAdmin = false;
+        app.adminEmail = '';
+        app.adminUid = '';
+        app.readOnly = true;
+      }
+      if (URL_ADMIN && !app.isAdmin && !promptedAdminUrl && app.fbReady) {
+        promptedAdminUrl = true;
+        openLoginModal();
+      }
+      renderAll();
+    }
+
+    function scheduleCloudSave(delayMs = 350) {
+      if (!app.isAdmin) return;
+      app.dirty = true;
+      app.saveError = '';
+      savePendingCache();
+      clearTimeout(saveTimer);
+      if (delayMs <= 0) { pushToCloud(); }
+      else { saveTimer = setTimeout(pushToCloud, delayMs); }
+    }
+
+    async function pushToCloud() {
+      if (!app.isAdmin || !window.__fb) return;
+      if (saveInFlight) { needsResave = true; return; }
+      saveInFlight = true;
+      app.saving = true;
+      app.saveError = '';
+      renderHeaderAndCloud();
+      renderSyncPanel();
+      try {
+        writeSeq++;
+        const iso = new Date().toISOString();
+        app.updatedAt = iso;
+        const payload = buildPayload(iso);
+        await window.__fb.saveState(payload);
+        saveRemoteCache(payload);
+        app.cloudOnline = true;
+        app.cloudHasDoc = true;
+        app.cloudUpdatedAt = iso;
+        if (!needsResave) {
+          app.dirty = false;
+          clearPendingCache();
+        }
+      } catch (err) {
+        console.error('Erro ao salvar no Firestore:', err);
+        app.dirty = true;
+        app.saveError = (err && err.code === 'permission-denied')
+          ? 'Permissão negada no Firestore. Verifique as Regras e o seu UID.'
+          : 'Falha ao enviar para a nuvem. Salvo neste aparelho — tente reenviar.';
+        toast(app.saveError);
+      } finally {
+        saveInFlight = false;
+        app.saving = false;
+        renderAll();
+        if (needsResave) { needsResave = false; pushToCloud(); }
+      }
+    }
+
+    function retryCloudSave() {
+      if (!app.isAdmin) { openLoginModal(); return; }
+      clearTimeout(saveTimer);
+      pushToCloud();
+    }
+
+    async function refreshFromCloud(manual = false) {
+      if (!window.__fb) {
+        if (manual) toast(location.protocol === 'file:' ? 'Abra pelo link do GitHub Pages para conectar ao Firebase.' : 'Ainda conectando ao Firebase...');
+        return;
+      }
+      try {
+        const res = await window.__fb.fetchState();
+        app.cloudOnline = true;
+        app.cloudError = '';
+        app.cloudHasDoc = res.exists;
+        if (res.exists && res.data) {
+          saveRemoteCache(res.data);
+          app.cloudUpdatedAt = res.data.updatedAt || null;
+          if (!app.dirty) {
+            applyPayload(res.data);
+            if (manual) toast('Placares atualizados da nuvem! (' + formatHHMM(res.data.updatedAt) + ')');
+          } else if (manual) {
+            toast('Há alterações pendentes. Envie ou descarte para puxar da nuvem.');
+          }
+        } else if (manual) {
+          toast('Conectado ao vivo! Ainda não há placares salvos.');
+        }
+      } catch {
+        app.cloudOnline = false;
+        if (manual) toast('Não foi possível atualizar agora. Verifique a internet.');
+      }
+      renderAll();
+    }
+
+    window.onFirebaseModuleReady = () => {
+      app.fbReady = true;
+      window.__fb.start({ onSnapshot: handleRemoteSnapshot, onError: handleRemoteError, onAuth: handleAuthChange });
+      renderAll();
+    };
+    window.onFirebaseModuleFail = (msg) => {
+      app.cloudOnline = false;
+      app.cloudError = msg || (location.protocol === 'file:'
+        ? 'Abra pelo link do GitHub Pages (https://) para ativar o tempo real.'
+        : 'Não foi possível carregar o módulo do Firebase.');
+      renderAll();
+    };
 
     /* ================= TOAST & MODAIS ================= */
     function toast(msg) {
@@ -1554,14 +772,17 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove('show'), 2800);
+      toast._t = setTimeout(() => el.classList.remove('show'), 3000);
     }
-
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
       if (id === 'confirm-modal') { confirmCb = null; resetStep = 0; }
     }
+    function onBackdropClick(ev, id) { if (ev.target.id === id) closeModal(id); }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') ['login-modal','confirm-modal','copy-modal','import-modal'].forEach(closeModal);
+    });
 
     function askConfirm(title, desc, okText, cb) {
       document.getElementById('cm-title').textContent = title;
@@ -1570,112 +791,137 @@
       confirmCb = cb;
       openModal('confirm-modal');
     }
-
     document.getElementById('cm-ok').addEventListener('click', () => {
       const fn = confirmCb;
-      if (fn && resetStep === 1) { fn(); }
+      if (fn && resetStep === 1) fn();
       else { if (fn) fn(); closeModal('confirm-modal'); }
     });
+
+    /* ================= LOGIN / LOGOUT ================= */
+    function openLoginModal() {
+      if (!window.__fb) { toast('Aguarde a conexão com o Firebase ou abra pelo link do GitHub Pages.'); return; }
+      document.getElementById('login-error').classList.add('hidden');
+      openModal('login-modal');
+      setTimeout(() => document.getElementById('login-email').focus(), 80);
+    }
+    function togglePwVis() {
+      const inp = document.getElementById('login-pass');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+    async function submitAdminLogin(ev) {
+      ev.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      const errEl = document.getElementById('login-error');
+      const btn = document.getElementById('login-submit');
+      errEl.classList.add('hidden');
+      btn.disabled = true; btn.textContent = 'Entrando...';
+      try {
+        const cred = await window.__fb.signIn(email, pass);
+        if (!cred.user || !ADMIN_UIDS.includes(cred.user.uid)) {
+          await window.__fb.signOut();
+          errEl.textContent = 'Esta conta não tem permissão de organizadora para editar o bolão.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        document.getElementById('login-pass').value = '';
+        closeModal('login-modal');
+        toast('✅ Login realizado! Modo Organização ativado.');
+      } catch (err) {
+        const c = err && err.code;
+        let msg = 'Não foi possível entrar. Verifique seus dados e a conexão.';
+        if (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found') msg = 'E-mail ou senha incorretos.';
+        else if (c === 'auth/invalid-email') msg = 'Digite um endereço de e-mail válido.';
+        else if (c === 'auth/too-many-requests') msg = 'Muitas tentativas seguidas. Aguarde um minuto e tente novamente.';
+        else if (c === 'auth/network-request-failed') msg = 'Sem conexão com a internet no momento.';
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Entrar';
+      }
+    }
+
+    function askLogout() {
+      const msg = app.dirty
+        ? 'Há alterações ainda não enviadas para a nuvem. Se sair agora, elas ficarão salvas apenas neste aparelho até você entrar novamente. Sair mesmo assim?'
+        : 'Deseja sair da conta de organizadora neste aparelho?';
+      askConfirm('Sair da conta?', msg, 'Sair', async () => {
+        if (window.__fb) await window.__fb.signOut();
+        toast('Você saiu da conta. Tela em Modo Leitura.');
+      });
+    }
+
+    function onModePillClick() {
+      if (!app.isAdmin) openLoginModal();
+      else toggleMode();
+    }
 
     /* ================= REGRA OFICIAL DE VALIDAÇÃO ================= */
     function evalMatch(sc) {
       const { s1, s2, tbWinner, tb1, tb2 } = sc;
-      if (s1 === null && s2 === null) {
-        return { valid: false, alert: false, winner: 0, off1: null, off2: null, isTB: false, showTB: false, badge: 'Aguardando', cls: 'idle', explain: '' };
-      }
-      if (s1 === null || s2 === null) {
-        return { valid: false, alert: false, winner: 0, off1: s1, off2: s2, isTB: false, showTB: false, badge: 'Em andamento', cls: 'idle', explain: '' };
-      }
-      if (s1 > 7 || s2 > 7) {
-        return { valid: false, alert: true, winner: 0, off1: s1, off2: s2, isTB: false, showTB: false, badge: 'Placar inválido', cls: 'err', explain: 'O placar máximo em sets é 7 (7×5 ou 7×6 no TB).' };
-      }
+      if (s1 === null && s2 === null) return { valid:false, alert:false, winner:0, off1:null, off2:null, isTB:false, showTB:false, badge:'Aguardando', cls:'idle', explain:'' };
+      if (s1 === null || s2 === null) return { valid:false, alert:false, winner:0, off1:s1, off2:s2, isTB:false, showTB:false, badge:'Em andamento', cls:'idle', explain:'' };
+      if (s1 > 7 || s2 > 7) return { valid:false, alert:true, winner:0, off1:s1, off2:s2, isTB:false, showTB:false, badge:'Placar inválido', cls:'err', explain:'O placar máximo em sets é 7 (7×5 ou 7×6 no TB).' };
       const mx = Math.max(s1, s2), mn = Math.min(s1, s2);
-      if (mx === 7 && mn <= 4) {
-        return { valid: false, alert: true, winner: 0, off1: s1, off2: s2, isTB: false, showTB: false, badge: 'Placar inválido', cls: 'err', explain: 'Jogo termina em 6 sets (6×0 a 6×4). Só chega a 7 em 7×5 ou 7×6 (TB).' };
-      }
-      if (s1 === 7 && s2 === 7) {
-        return { valid: false, alert: true, winner: 0, off1: s1, off2: s2, isTB: false, showTB: false, badge: 'Placar inválido', cls: 'err', explain: 'Em 6×6 ocorre Tie-break (não existe 7×7).' };
-      }
-      if ((s1 === 6 && s2 === 5) || (s1 === 5 && s2 === 6)) {
-        return { valid: false, alert: true, winner: 0, off1: s1, off2: s2, isTB: false, showTB: false, badge: 'Em andamento · vai a 7 (7×5) ou TB no 6×6', cls: 'warn', explain: '6×5 não encerra a partida e não entra na classificação.' };
-      }
+      if (mx === 7 && mn <= 4) return { valid:false, alert:true, winner:0, off1:s1, off2:s2, isTB:false, showTB:false, badge:'Placar inválido', cls:'err', explain:'Jogo termina em 6 sets (6×0 a 6×4). Só chega a 7 em 7×5 ou 7×6 (TB).' };
+      if (s1 === 7 && s2 === 7) return { valid:false, alert:true, winner:0, off1:s1, off2:s2, isTB:false, showTB:false, badge:'Placar inválido', cls:'err', explain:'Em 6×6 ocorre Tie-break (não existe 7×7).' };
+      if ((s1 === 6 && s2 === 5) || (s1 === 5 && s2 === 6)) return { valid:false, alert:true, winner:0, off1:s1, off2:s2, isTB:false, showTB:false, badge:'Em andamento · vai a 7 (7×5) ou TB no 6×6', cls:'warn', explain:'6×5 não encerra a partida e não entra na classificação.' };
       if (s1 === 6 && s2 === 6) {
         const w = (tbWinner === 1 || tbWinner === 2) ? tbWinner : 0;
-        if (!w) {
-          return { valid: false, alert: true, winner: 0, off1: 6, off2: 6, isTB: true, showTB: true, badge: 'Tie-break obrigatório', cls: 'warn', explain: 'Selecione a dupla vencedora do Tie-break abaixo para finalizar (7×6).' };
-        }
+        if (!w) return { valid:false, alert:true, winner:0, off1:6, off2:6, isTB:true, showTB:true, badge:'Tie-break obrigatório', cls:'warn', explain:'Selecione a dupla vencedora do Tie-break abaixo para finalizar (7×6).' };
         const tbTxt = (tb1 !== null && tb2 !== null) ? `TB ${tb1}–${tb2}` : 'TB';
-        return { valid: true, alert: false, winner: w, off1: w === 1 ? 7 : 6, off2: w === 2 ? 7 : 6, isTB: true, showTB: true, tbTxt, badge: `Finalizado · 7×6 (${tbTxt})`, cls: 'ok', explain: '' };
+        return { valid:true, alert:false, winner:w, off1:w===1?7:6, off2:w===2?7:6, isTB:true, showTB:true, tbTxt, badge:`Finalizado · 7×6 (${tbTxt})`, cls:'ok', explain:'' };
       }
       if ((s1 === 7 && s2 === 6) || (s1 === 6 && s2 === 7)) {
         const w = s1 === 7 ? 1 : 2;
         const tbTxt = (tb1 !== null && tb2 !== null) ? `TB ${tb1}–${tb2}` : 'TB';
-        return { valid: true, alert: false, winner: w, off1: s1, off2: s2, isTB: true, showTB: true, tbTxt, badge: `Finalizado · 7×6 (${tbTxt})`, cls: 'ok', explain: '' };
+        return { valid:true, alert:false, winner:w, off1:s1, off2:s2, isTB:true, showTB:true, tbTxt, badge:`Finalizado · 7×6 (${tbTxt})`, cls:'ok', explain:'' };
       }
-      if ((s1 === 7 && s2 === 5) || (s1 === 5 && s2 === 7)) {
-        return { valid: true, alert: false, winner: s1 === 7 ? 1 : 2, off1: s1, off2: s2, isTB: false, showTB: false, badge: `Finalizado · ${s1}×${s2}`, cls: 'ok', explain: '' };
-      }
-      if (mx === 6 && mn <= 4) {
-        return { valid: true, alert: false, winner: s1 === 6 ? 1 : 2, off1: s1, off2: s2, isTB: false, showTB: false, badge: `Finalizado · ${s1}×${s2}`, cls: 'ok', explain: '' };
-      }
-      return { valid: false, alert: false, winner: 0, off1: s1, off2: s2, isTB: false, showTB: false, badge: 'Em andamento', cls: 'idle', explain: '' };
+      if ((s1 === 7 && s2 === 5) || (s1 === 5 && s2 === 7)) return { valid:true, alert:false, winner:s1===7?1:2, off1:s1, off2:s2, isTB:false, showTB:false, badge:`Finalizado · ${s1}×${s2}`, cls:'ok', explain:'' };
+      if (mx === 6 && mn <= 4) return { valid:true, alert:false, winner:s1===6?1:2, off1:s1, off2:s2, isTB:false, showTB:false, badge:`Finalizado · ${s1}×${s2}`, cls:'ok', explain:'' };
+      return { valid:false, alert:false, winner:0, off1:s1, off2:s2, isTB:false, showTB:false, badge:'Em andamento', cls:'idle', explain:'' };
     }
 
     /* ================= CLASSIFICAÇÃO ================= */
     function computeGroup(gk) {
       const g = GROUPS[gk];
       const list = MATCHES.filter(m => m.stage === 'group' && m.group === gk);
-      const evals = list.map(m => ({ m, ev: evalMatch(app.matches[m.id]) }));
-      const valid = evals.filter(x => x.ev.valid);
+      const valid = list.map(m => ({ m, ev: evalMatch(app.matches[m.id]) })).filter(x => x.ev.valid);
       const complete = valid.length === list.length;
-
       const map = {};
       g.teams.forEach(t => map[t] = { team: t, J: 0, V: 0, D: 0, SP: 0, SC: 0, S: 0 });
       valid.forEach(({ m, ev }) => {
         map[m.t1].J++; map[m.t2].J++;
         map[m.t1].SP += ev.off1; map[m.t1].SC += ev.off2;
         map[m.t2].SP += ev.off2; map[m.t2].SC += ev.off1;
-        if (ev.winner === 1) { map[m.t1].V++; map[m.t2].D++; }
-        else { map[m.t2].V++; map[m.t1].D++; }
+        if (ev.winner === 1) { map[m.t1].V++; map[m.t2].D++; } else { map[m.t2].V++; map[m.t1].D++; }
       });
       const rows = Object.values(map);
       rows.forEach(r => r.S = r.SP - r.SC);
       rows.sort((a, b) => (b.V - a.V) || (b.S - a.S) || (b.SP - a.SP));
-
       const h2h = (a, b) => {
         const it = valid.find(x => (x.m.t1 === a && x.m.t2 === b) || (x.m.t1 === b && x.m.t2 === a));
-        if (!it) return null;
-        return it.ev.winner === 1 ? it.m.t1 : it.m.t2;
+        return it ? (it.ev.winner === 1 ? it.m.t1 : it.m.t2) : null;
       };
-
-      let tripleTie = false;
-      let i = 0;
+      let tripleTie = false, i = 0;
       while (i < rows.length) {
         let j = i;
-        while (j + 1 < rows.length && rows[j + 1].V === rows[i].V && rows[j + 1].S === rows[i].S && rows[i].J > 0) j++;
-        if (j - i + 1 === 2) {
-          if (h2h(rows[i].team, rows[j].team) === rows[j].team) {
-            const tmp = rows[i]; rows[i] = rows[j]; rows[j] = tmp;
-          }
-        } else if (j - i + 1 >= 3) {
-          tripleTie = true;
-        }
+        while (j + 1 < rows.length && rows[j+1].V === rows[i].V && rows[j+1].S === rows[i].S && rows[i].J > 0) j++;
+        if (j - i + 1 === 2 && h2h(rows[i].team, rows[j].team) === rows[j].team) {
+          const tmp = rows[i]; rows[i] = rows[j]; rows[j] = tmp;
+        } else if (j - i + 1 >= 3) tripleTie = true;
         i = j + 1;
       }
       return { key: gk, name: g.name, court: g.court, rows, done: valid.length, total: list.length, complete, tripleTie };
     }
 
-    function getAllStandings() {
-      return { A: computeGroup('A'), B: computeGroup('B'), C: computeGroup('C'), D: computeGroup('D') };
-    }
+    function getAllStandings() { return { A: computeGroup('A'), B: computeGroup('B'), C: computeGroup('C'), D: computeGroup('D') }; }
 
     function resolveTeams(m, st) {
       if (m.stage === 'group') return { t1: m.t1, t2: m.t2, ready: true, prov1: false, prov2: false };
       const pick = (gk, idx) => ({ team: st[gk].rows[idx]?.team || null, prov: !st[gk].complete });
       const fromGame = (id, win = true) => {
-        const def = MATCHES.find(x => x.id === id);
-        const rt = resolveTeams(def, st);
-        const ev = evalMatch(app.matches[id]);
+        const def = MATCHES.find(x => x.id === id), rt = resolveTeams(def, st), ev = evalMatch(app.matches[id]);
         if (!rt.ready || !ev.valid) return { team: null, prov: false };
         return { team: win ? (ev.winner === 1 ? rt.t1 : rt.t2) : (ev.winner === 1 ? rt.t2 : rt.t1), prov: false };
       };
@@ -1688,9 +934,7 @@
       else if (m.id === 21) { r1 = fromGame(17, true); r2 = fromGame(19, true); }
       else if (m.id === 22) { r1 = fromGame(20, false); r2 = fromGame(21, false); }
       else if (m.id === 23) { r1 = fromGame(20, true); r2 = fromGame(21, true); }
-      // Só libera edição/avanço das Quartas quando ambos os grupos estiverem completos
-      const ready = Boolean(r1.team && r2.team && !r1.prov && !r2.prov);
-      return { t1: r1.team, t2: r2.team, prov1: r1.prov, prov2: r2.prov, ready };
+      return { t1: r1.team, t2: r2.team, prov1: r1.prov, prov2: r2.prov, ready: Boolean(r1.team && r2.team && !r1.prov && !r2.prov) };
     }
 
     /* ================= RENDERIZAÇÃO ================= */
@@ -1713,43 +957,34 @@
 
       const dot = document.getElementById('cloud-dot');
       const lbl = document.getElementById('cloud-label');
-      if (app.cloudOnline && !app.dirty) {
+      if (app.saving) {
+        dot.className = 'cloud-dot saving'; lbl.textContent = 'Salvando na nuvem...';
+      } else if (app.dirty && app.isAdmin) {
+        dot.className = 'cloud-dot dirty'; lbl.textContent = 'Alterações pendentes de envio';
+      } else if (app.cloudOnline) {
         dot.className = 'cloud-dot online';
-        lbl.textContent = `☁️ Nuvem ativa · Atualizado às ${formatHHMM(app.cloudUpdatedAt)}`;
-      } else if (app.cloudOnline && app.dirty) {
-        dot.className = 'cloud-dot dirty';
-        lbl.textContent = `☁️ Alterações locais não publicadas`;
+        lbl.textContent = app.cloudHasDoc ? `Ao vivo · Atualizado às ${formatHHMM(app.cloudUpdatedAt)}` : 'Ao vivo · Aguardando início';
+      } else if (app.cloudError) {
+        dot.className = 'cloud-dot offline'; lbl.textContent = 'Sem conexão ao vivo';
       } else {
-        dot.className = 'cloud-dot';
-        lbl.textContent = `📱 Modo local`;
+        dot.className = 'cloud-dot'; lbl.textContent = 'Conectando ao placar ao vivo...';
       }
 
       const mp = document.getElementById('mode-pill');
-      const bm = document.getElementById('btn-mode-toggle');
-      if (app.readOnly) {
-        mp.className = 'pill-btn mode-read'; mp.textContent = '👁️ Leitura';
-        if (bm) bm.textContent = '✏️ Mudar para Modo Organização';
-      } else {
-        mp.className = 'pill-btn mode-admin'; mp.textContent = '✏️ Organização';
-        if (bm) bm.textContent = '👁️ Mudar para Modo Leitura';
-      }
+      if (!app.isAdmin) { mp.className = 'pill-btn mode-lock'; mp.textContent = '🔒 Organização'; }
+      else if (app.readOnly) { mp.className = 'pill-btn mode-read'; mp.textContent = '👁️ Travado'; }
+      else { mp.className = 'pill-btn mode-admin'; mp.textContent = '✏️ Organização'; }
 
       const nb = document.getElementById('notice-banner');
-      if (app.notice && app.notice.trim()) {
-        nb.textContent = '📢 ' + app.notice.trim();
-        nb.classList.remove('hidden');
-      } else {
-        nb.classList.add('hidden');
-      }
+      if (app.notice && app.notice.trim()) { nb.textContent = '📢 ' + app.notice.trim(); nb.classList.remove('hidden'); }
+      else nb.classList.add('hidden');
 
       const db = document.getElementById('draft-banner');
-      if (app.cloudOnline && app.dirty) {
-        const ch = countChangesVsCloud();
-        document.getElementById('draft-text').textContent = `⚠️ Você tem ${ch || 'algumas'} alteração(ões) local(is) não publicada(s).`;
+      if (app.isAdmin && app.dirty && !app.saving) {
+        db.classList.toggle('err', Boolean(app.saveError));
+        document.getElementById('draft-text').textContent = app.saveError ? '⚠️ ' + app.saveError : '⚠️ Há alterações ainda não enviadas para a nuvem.';
         db.classList.remove('hidden');
-      } else {
-        db.classList.add('hidden');
-      }
+      } else db.classList.add('hidden');
     }
 
     function renderNextCourts(st) {
@@ -1758,13 +993,11 @@
       const card = (m, q) => {
         if (!m) return `<div class="next-card q${q}"><div class="next-top"><span>Quadra ${q}</span><span>✅ Finalizada</span></div><div class="next-teams">Todos os jogos desta quadra concluídos!</div></div>`;
         const rt = resolveTeams(m, st);
-        const t1 = rt.t1 || m.src1, t2 = rt.t2 || m.src2;
-        return `
-          <button type="button" class="next-card q${q}" onclick="goToGame(${m.id})">
-            <div class="next-top"><span>Próximo • Quadra ${q}</span><span class="tabular">Jogo ${pad2(m.id)}</span></div>
-            <div class="next-teams">${esc(t1)} <span style="color:var(--gold-dark);">x</span> ${esc(t2)}</div>
-            <div class="next-sub">${esc(m.phase)}${m.pdf !== m.id ? ' • Ref. PDF ' + pad2(m.pdf) : ''} • Toque para ir</div>
-          </button>`;
+        return `<button type="button" class="next-card q${q}" onclick="goToGame(${m.id})">
+          <div class="next-top"><span>Próximo • Quadra ${q}</span><span class="tabular">Jogo ${pad2(m.id)}</span></div>
+          <div class="next-teams">${esc(rt.t1 || m.src1)} <span style="color:var(--gold-dark);">x</span> ${esc(rt.t2 || m.src2)}</div>
+          <div class="next-sub">${esc(m.phase)}${m.pdf !== m.id ? ' • Ref. PDF ' + pad2(m.pdf) : ''} • Toque para ir</div>
+        </button>`;
       };
       document.getElementById('next-grid').innerHTML = card(next1, 1) + card(next2, 2);
     }
@@ -1773,17 +1006,16 @@
       const sc = app.matches[m.id] || emptyMatch();
       const rt = resolveTeams(m, st);
       const ev = evalMatch(sc);
-      const canEdit = !app.readOnly && rt.ready;
+      const canEdit = canEditNow() && rt.ready;
       const cls = ev.valid ? 'done' : (ev.cls === 'err' ? 'err' : (ev.cls === 'warn' ? 'warn' : ''));
-
       const lbl1 = rt.t1 ? esc(rt.t1) + (rt.prov1 ? ' <em style="font-size:11px;color:var(--muted);">(provisório)</em>' : '') : `<span class="team-name ph">${esc(m.src1)}</span>`;
       const lbl2 = rt.t2 ? esc(rt.t2) + (rt.prov2 ? ' <em style="font-size:11px;color:var(--muted);">(provisório)</em>' : '') : `<span class="team-name ph">${esc(m.src2)}</span>`;
 
       const scoreCtrl = (side, val) => canEdit ? `
         <div class="stepper">
-          <button type="button" class="step-btn" onclick="stepScore(${m.id}, ${side}, -1)" aria-label="Diminuir placar">−</button>
-          <input type="number" inputmode="numeric" min="0" max="7" class="score-in tabular" value="${val !== null ? val : ''}" placeholder="-" onchange="setScore(${m.id}, ${side}, this.value)" />
-          <button type="button" class="step-btn" onclick="stepScore(${m.id}, ${side}, 1)" aria-label="Aumentar placar">+</button>
+          <button type="button" class="step-btn" onclick="stepScore(${m.id},${side},-1)" aria-label="Diminuir placar">−</button>
+          <input type="number" inputmode="numeric" min="0" max="7" class="score-in tabular" value="${val !== null ? val : ''}" placeholder="-" onchange="setScore(${m.id},${side},this.value)" />
+          <button type="button" class="step-btn" onclick="stepScore(${m.id},${side},1)" aria-label="Aumentar placar">+</button>
         </div>` : `<div class="score-display tabular">${val !== null ? val : '-'}</div>`;
 
       const tbHtml = ev.showTB ? `
@@ -1791,15 +1023,15 @@
           <div class="tb-head"><span>🎾 Tie-break (6×6 → 7×6)</span><span class="tb-tag">TB</span></div>
           ${canEdit ? `
             <div class="tb-btns">
-              <button type="button" class="tb-btn ${ev.winner === 1 ? 'active' : ''}" onclick="setTbWinner(${m.id}, 1)">🏆 ${esc(rt.t1 || m.src1)}</button>
-              <button type="button" class="tb-btn ${ev.winner === 2 ? 'active' : ''}" onclick="setTbWinner(${m.id}, 2)">🏆 ${esc(rt.t2 || m.src2)}</button>
+              <button type="button" class="tb-btn ${ev.winner === 1 ? 'active' : ''}" onclick="setTbWinner(${m.id},1)">🏆 ${esc(rt.t1 || m.src1)}</button>
+              <button type="button" class="tb-btn ${ev.winner === 2 ? 'active' : ''}" onclick="setTbWinner(${m.id},2)">🏆 ${esc(rt.t2 || m.src2)}</button>
             </div>
             <div class="tb-pts">
               <span>Pontos do TB (opcional):</span>
               <span style="display:inline-flex;align-items:center;gap:5px;">
-                <input type="number" inputmode="numeric" min="0" max="99" class="tb-in tabular" placeholder="7" value="${sc.tb1 !== null ? sc.tb1 : ''}" onchange="setTbPts(${m.id}, 'tb1', this.value)" />
+                <input type="number" inputmode="numeric" min="0" max="99" class="tb-in tabular" placeholder="7" value="${sc.tb1 !== null ? sc.tb1 : ''}" onchange="setTbPts(${m.id},'tb1',this.value)" />
                 ×
-                <input type="number" inputmode="numeric" min="0" max="99" class="tb-in tabular" placeholder="4" value="${sc.tb2 !== null ? sc.tb2 : ''}" onchange="setTbPts(${m.id}, 'tb2', this.value)" />
+                <input type="number" inputmode="numeric" min="0" max="99" class="tb-in tabular" placeholder="4" value="${sc.tb2 !== null ? sc.tb2 : ''}" onchange="setTbPts(${m.id},'tb2',this.value)" />
               </span>
             </div>` : `
             <div style="font-size:12px;font-weight:800;color:var(--text);">
@@ -1807,111 +1039,89 @@
             </div>`}
         </div>` : '';
 
-      return `
-        <article id="game-${m.id}" class="game-card ${cls}">
-          <div class="g-head">
-            <div class="g-badges">
-              <span class="b-num tabular">Jogo ${pad2(m.id)}</span>
-              <span class="b-court q${m.court}">Quadra ${m.court}</span>
-              ${m.pdf !== m.id ? `<span class="b-pdf tabular">Ref. PDF ${pad2(m.pdf)}</span>` : ''}
-            </div>
-            <span class="b-phase">${esc(m.phase)}</span>
+      return `<article id="game-${m.id}" class="game-card ${cls}">
+        <div class="g-head">
+          <div class="g-badges">
+            <span class="b-num tabular">Jogo ${pad2(m.id)}</span>
+            <span class="b-court q${m.court}">Quadra ${m.court}</span>
+            ${m.pdf !== m.id ? `<span class="b-pdf tabular">Ref. PDF ${pad2(m.pdf)}</span>` : ''}
           </div>
-          ${m.note ? `<div class="g-note">💡 ${esc(m.note)}</div>` : ''}
-
-          <div class="team-row ${ev.winner === 1 ? 'winner' : ''}">
-            <div class="team-info">
-              <span class="team-name">${lbl1}</span>
-              ${ev.winner === 1 ? `<span class="win-badge">Vencedora</span>` : ''}
-              ${(ev.winner === 1 && ev.isTB) ? `<span class="tb-tag">TB</span>` : ''}
-            </div>
-            ${scoreCtrl(1, ev.valid && ev.isTB ? ev.off1 : sc.s1)}
-          </div>
-
-          <div class="team-row ${ev.winner === 2 ? 'winner' : ''}" style="margin-bottom:0;">
-            <div class="team-info">
-              <span class="team-name">${lbl2}</span>
-              ${ev.winner === 2 ? `<span class="win-badge">Vencedora</span>` : ''}
-              ${(ev.winner === 2 && ev.isTB) ? `<span class="tb-tag">TB</span>` : ''}
-            </div>
-            ${scoreCtrl(2, ev.valid && ev.isTB ? ev.off2 : sc.s2)}
-          </div>
-
-          ${tbHtml}
-
-          <div class="g-foot">
-            <span class="status-pill ${ev.cls}">${esc(ev.badge)}</span>
-            ${(canEdit && (sc.s1 !== null || sc.s2 !== null)) ? `<button type="button" class="btn-clear" onclick="clearGame(${m.id})">Limpar placar</button>` : ''}
-            ${ev.explain ? `<div class="g-explain ${ev.cls === 'err' ? 'err' : ''}">${esc(ev.explain)}</div>` : ''}
-          </div>
-        </article>`;
+          <span class="b-phase">${esc(m.phase)}</span>
+        </div>
+        ${m.note ? `<div class="g-note">💡 ${esc(m.note)}</div>` : ''}
+        <div class="team-row ${ev.winner === 1 ? 'winner' : ''}">
+          <div class="team-info"><span class="team-name">${lbl1}</span>${ev.winner === 1 ? '<span class="win-badge">Vencedora</span>' : ''}${(ev.winner === 1 && ev.isTB) ? '<span class="tb-tag">TB</span>' : ''}</div>
+          ${scoreCtrl(1, ev.valid && ev.isTB ? ev.off1 : sc.s1)}
+        </div>
+        <div class="team-row ${ev.winner === 2 ? 'winner' : ''}" style="margin-bottom:0;">
+          <div class="team-info"><span class="team-name">${lbl2}</span>${ev.winner === 2 ? '<span class="win-badge">Vencedora</span>' : ''}${(ev.winner === 2 && ev.isTB) ? '<span class="tb-tag">TB</span>' : ''}</div>
+          ${scoreCtrl(2, ev.valid && ev.isTB ? ev.off2 : sc.s2)}
+        </div>
+        ${tbHtml}
+        <div class="g-foot">
+          <span class="status-pill ${ev.cls}">${esc(ev.badge)}</span>
+          ${(canEdit && (sc.s1 !== null || sc.s2 !== null)) ? `<button type="button" class="btn-clear" onclick="clearGame(${m.id})">Limpar placar</button>` : ''}
+          ${ev.explain ? `<div class="g-explain ${ev.cls === 'err' ? 'err' : ''}">${esc(ev.explain)}</div>` : ''}
+        </div>
+      </article>`;
     }
 
     function renderGames(st) {
-      const el = document.getElementById('games-list');
       let groups = [];
       if (app.view === 'arena') {
         groups = [
-          { title: 'Fase de Grupos · Jogos 01 a 15', items: MATCHES.filter(m => m.id <= 15) },
-          { title: 'Quartas de Final · Jogos 16 a 19', items: MATCHES.filter(m => m.stage === 'qf') },
-          { title: 'Semifinais · Jogos 20 e 21', items: MATCHES.filter(m => m.stage === 'sf') },
-          { title: 'Decisões · 3º Lugar e Final', items: MATCHES.filter(m => m.stage === 'third' || m.stage === 'final') }
+          { title:'Fase de Grupos · Jogos 01 a 15', items:MATCHES.filter(m => m.id <= 15) },
+          { title:'Quartas de Final · Jogos 16 a 19', items:MATCHES.filter(m => m.stage === 'qf') },
+          { title:'Semifinais · Jogos 20 e 21', items:MATCHES.filter(m => m.stage === 'sf') },
+          { title:'Decisões · 3º Lugar e Final', items:MATCHES.filter(m => m.stage === 'third' || m.stage === 'final') }
         ];
       } else if (app.view === 'q1') {
-        groups = [{ title: 'Quadra 1 · Grupos A e B + Eliminatórias', items: MATCHES.filter(m => m.court === 1) }];
+        groups = [{ title:'Quadra 1 · Grupos A e B + Eliminatórias', items:MATCHES.filter(m => m.court === 1) }];
       } else if (app.view === 'q2') {
-        groups = [{ title: 'Quadra 2 · Grupos C e D + Eliminatórias', items: MATCHES.filter(m => m.court === 2) }];
+        groups = [{ title:'Quadra 2 · Grupos C e D + Eliminatórias', items:MATCHES.filter(m => m.court === 2) }];
       } else if (app.view === 'pdf') {
         groups = [
-          { title: 'Tabela PDF · Fase de Grupos (Ref. 01 a 15)', items: MATCHES.filter(m => m.stage === 'group').sort((a,b) => a.pdf - b.pdf) },
-          { title: 'Tabela PDF · Eliminatórias (16 a 23)', items: MATCHES.filter(m => m.stage !== 'group') }
+          { title:'Tabela PDF · Fase de Grupos (Ref. 01 a 15)', items:MATCHES.filter(m => m.stage === 'group').sort((a,b) => a.pdf - b.pdf) },
+          { title:'Tabela PDF · Eliminatórias (16 a 23)', items:MATCHES.filter(m => m.stage !== 'group') }
         ];
       } else {
         groups = [
-          { title: 'Grupo A · Quadra 1', items: MATCHES.filter(m => m.group === 'A').sort((a,b)=>a.pdf-b.pdf) },
-          { title: 'Grupo B · Quadra 1', items: MATCHES.filter(m => m.group === 'B').sort((a,b)=>a.pdf-b.pdf) },
-          { title: 'Grupo C · Quadra 2', items: MATCHES.filter(m => m.group === 'C').sort((a,b)=>a.pdf-b.pdf) },
-          { title: 'Grupo D · Quadra 2', items: MATCHES.filter(m => m.group === 'D').sort((a,b)=>a.pdf-b.pdf) },
-          { title: 'Quartas de Final', items: MATCHES.filter(m => m.stage === 'qf') },
-          { title: 'Semifinais', items: MATCHES.filter(m => m.stage === 'sf') },
-          { title: 'Decisões', items: MATCHES.filter(m => m.stage === 'third' || m.stage === 'final') }
+          { title:'Grupo A · Quadra 1', items:MATCHES.filter(m => m.group === 'A').sort((a,b)=>a.pdf-b.pdf) },
+          { title:'Grupo B · Quadra 1', items:MATCHES.filter(m => m.group === 'B').sort((a,b)=>a.pdf-b.pdf) },
+          { title:'Grupo C · Quadra 2', items:MATCHES.filter(m => m.group === 'C').sort((a,b)=>a.pdf-b.pdf) },
+          { title:'Grupo D · Quadra 2', items:MATCHES.filter(m => m.group === 'D').sort((a,b)=>a.pdf-b.pdf) },
+          { title:'Quartas de Final', items:MATCHES.filter(m => m.stage === 'qf') },
+          { title:'Semifinais', items:MATCHES.filter(m => m.stage === 'sf') },
+          { title:'Decisões', items:MATCHES.filter(m => m.stage === 'third' || m.stage === 'final') }
         ];
       }
-      el.innerHTML = groups.map(g => `
+      document.getElementById('games-list').innerHTML = groups.map(g => `
         <div class="stage-title"><span>${g.title}</span><span class="tabular">${g.items.length} jogos</span></div>
-        <div class="games-grid">${g.items.map(m => renderGameCard(m, st)).join('')}</div>
-      `).join('');
+        <div class="games-grid">${g.items.map(m => renderGameCard(m, st)).join('')}</div>`).join('');
     }
 
     function renderStandings(st) {
-      const dest = { A: ['Jogo 16', 'Jogo 17'], B: ['Jogo 17', 'Jogo 16'], C: ['Jogo 18', 'Jogo 19'], D: ['Jogo 19', 'Jogo 18'] };
+      const dest = { A:['Jogo 16','Jogo 17'], B:['Jogo 17','Jogo 16'], C:['Jogo 18','Jogo 19'], D:['Jogo 19','Jogo 18'] };
       document.getElementById('standings-grid').innerHTML = ['A','B','C','D'].map(gk => {
         const g = st[gk];
-        return `
-          <div class="group-card">
-            <div class="group-head">
-              <div>
-                <h3>${g.name} <span class="b-court q${g.court}" style="margin-left:4px;vertical-align:middle;">Q${g.court}</span></h3>
-                <div style="font-size:11px;font-weight:700;color:var(--muted);">${g.done} / ${g.total} jogos finalizados</div>
-              </div>
-              <span class="status-pill ${g.complete ? 'ok' : 'warn'}">${g.complete ? 'Definido' : 'Provisório'}</span>
-            </div>
-            <div class="table-wrap">
-              <table class="st tabular">
-                <thead><tr><th>Pos</th><th>Dupla</th><th>J</th><th>V</th><th>D</th><th>SP</th><th>SC</th><th>Saldo</th></tr></thead>
-                <tbody>
-                  ${g.rows.map((r, i) => `
-                    <tr class="${i < 2 ? 'qual' : ''}">
-                      <td><span class="pos-dot">${i + 1}</span></td>
-                      <td style="font-weight:800;">${esc(r.team)} ${i < 2 ? `<span class="dest-chip">→ ${dest[gk][i]}</span>` : ''}</td>
-                      <td>${r.J}</td><td style="font-weight:800;">${r.V}</td><td>${r.D}</td><td>${r.SP}</td><td>${r.SC}</td>
-                      <td class="${r.S > 0 ? 'sg-pos' : (r.S < 0 ? 'sg-neg' : '')}">${r.S > 0 ? '+' + r.S : r.S}</td>
-                    </tr>`).join('')}
-                </tbody>
-              </table>
-            </div>
-            ${g.tripleTie ? `<div class="group-note">⚠️ Empate triplo — verificar critério/organização (ordenado provisoriamente por sets pró).</div>` : ''}
-          </div>`;
+        return `<div class="group-card">
+          <div class="group-head">
+            <div><h3>${g.name} <span class="b-court q${g.court}" style="margin-left:4px;vertical-align:middle;">Q${g.court}</span></h3>
+            <div style="font-size:11px;font-weight:700;color:var(--muted);">${g.done} / ${g.total} jogos finalizados</div></div>
+            <span class="status-pill ${g.complete ? 'ok' : 'warn'}">${g.complete ? 'Definido' : 'Provisório'}</span>
+          </div>
+          <div class="table-wrap"><table class="st tabular">
+            <thead><tr><th>Pos</th><th>Dupla</th><th>J</th><th>V</th><th>D</th><th>SP</th><th>SC</th><th>Saldo</th></tr></thead>
+            <tbody>${g.rows.map((r, i) => `
+              <tr class="${i < 2 ? 'qual' : ''}">
+                <td><span class="pos-dot">${i + 1}</span></td>
+                <td style="font-weight:800;">${esc(r.team)} ${i < 2 ? `<span class="dest-chip">→ ${dest[gk][i]}</span>` : ''}</td>
+                <td>${r.J}</td><td style="font-weight:800;">${r.V}</td><td>${r.D}</td><td>${r.SP}</td><td>${r.SC}</td>
+                <td class="${r.S > 0 ? 'sg-pos' : (r.S < 0 ? 'sg-neg' : '')}">${r.S > 0 ? '+' + r.S : r.S}</td>
+              </tr>`).join('')}</tbody>
+          </table></div>
+          ${g.tripleTie ? '<div class="group-note">⚠️ Empate triplo — verificar critério/organização (ordenado provisoriamente por sets pró).</div>' : ''}
+        </div>`;
       }).join('');
     }
 
@@ -1921,35 +1131,22 @@
       const champ = (rt23.ready && ev23.valid) ? (ev23.winner === 1 ? rt23.t1 : rt23.t2) : 'A definir';
       const vice  = (rt23.ready && ev23.valid) ? (ev23.winner === 1 ? rt23.t2 : rt23.t1) : 'A definir';
       const third = (rt22.ready && ev22.valid) ? (ev22.winner === 1 ? rt22.t1 : rt22.t2) : 'A definir';
-
-      document.getElementById('podium-wrap').innerHTML = `
-        <div class="podium">
-          <h3>Pódio Oficial</h3>
-          <div class="podium-grid">
-            <div class="pod-card"><div style="font-size:24px;">🥈</div><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">2º Lugar</div><div style="font-weight:800;margin-top:4px;">${esc(vice)}</div></div>
-            <div class="pod-card first"><div style="font-size:28px;">🥇</div><div style="font-size:11px;font-weight:800;color:var(--gold-dark);text-transform:uppercase;">Campeãs</div><div style="font-weight:800;font-size:16px;color:var(--pink);margin-top:4px;">${esc(champ)}</div></div>
-            <div class="pod-card"><div style="font-size:24px;">🥉</div><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">3º Lugar</div><div style="font-weight:800;margin-top:4px;">${esc(third)}</div></div>
-          </div>
-        </div>`;
-
+      document.getElementById('podium-wrap').innerHTML = `<div class="podium"><h3>Pódio Oficial</h3><div class="podium-grid">
+        <div class="pod-card"><div style="font-size:24px;">🥈</div><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">2º Lugar</div><div style="font-weight:800;margin-top:4px;">${esc(vice)}</div></div>
+        <div class="pod-card first"><div style="font-size:28px;">🥇</div><div style="font-size:11px;font-weight:800;color:var(--gold-dark);text-transform:uppercase;">Campeãs</div><div style="font-weight:800;font-size:16px;color:var(--pink);margin-top:4px;">${esc(champ)}</div></div>
+        <div class="pod-card"><div style="font-size:24px;">🥉</div><div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">3º Lugar</div><div style="font-weight:800;margin-top:4px;">${esc(third)}</div></div>
+      </div></div>`;
       const brCard = id => {
-        const m = MATCHES.find(x => x.id === id);
-        const rt = resolveTeams(m, st);
-        const ev = evalMatch(app.matches[id]);
+        const m = MATCHES.find(x => x.id === id), rt = resolveTeams(m, st), ev = evalMatch(app.matches[id]);
         const t1 = rt.t1 ? esc(rt.t1) + (rt.prov1 ? ' <em>(prov.)</em>' : '') : `<em>${esc(m.src1)}</em>`;
         const t2 = rt.t2 ? esc(rt.t2) + (rt.prov2 ? ' <em>(prov.)</em>' : '') : `<em>${esc(m.src2)}</em>`;
-        return `
-          <div class="br-card">
-            <div class="br-head"><span>Jogo ${pad2(m.id)} • ${esc(m.phase)}</span><span class="b-court q${m.court}">Q${m.court}</span></div>
-            <div class="br-row ${ev.winner === 1 ? 'win' : ''}"><span>${t1}</span><span class="br-score tabular">${ev.off1 !== null ? ev.off1 : '-'}</span></div>
-            <div class="br-row ${ev.winner === 2 ? 'win' : ''}" style="margin-bottom:0;"><span>${t2}</span><span class="br-score tabular">${ev.off2 !== null ? ev.off2 : '-'}</span></div>
-            <div class="br-foot">
-              <span>${ev.valid && ev.isTB ? esc(ev.tbTxt) : (ev.valid ? 'Finalizado' : '')}</span>
-              ${!app.readOnly ? `<button type="button" class="link-edit" onclick="goToGame(${id})">Editar placar</button>` : ''}
-            </div>
-          </div>`;
+        return `<div class="br-card">
+          <div class="br-head"><span>Jogo ${pad2(m.id)} • ${esc(m.phase)}</span><span class="b-court q${m.court}">Q${m.court}</span></div>
+          <div class="br-row ${ev.winner === 1 ? 'win' : ''}"><span>${t1}</span><span class="br-score tabular">${ev.off1 !== null ? ev.off1 : '-'}</span></div>
+          <div class="br-row ${ev.winner === 2 ? 'win' : ''}" style="margin-bottom:0;"><span>${t2}</span><span class="br-score tabular">${ev.off2 !== null ? ev.off2 : '-'}</span></div>
+          <div class="br-foot"><span>${ev.valid && ev.isTB ? esc(ev.tbTxt) : (ev.valid ? 'Finalizado' : '')}</span>${canEditNow() ? `<button type="button" class="link-edit" onclick="goToGame(${id})">Editar placar</button>` : ''}</div>
+        </div>`;
       };
-
       document.getElementById('bracket-grid').innerHTML = `
         <div class="br-col"><h3>Quartas de Final</h3>${brCard(16)}${brCard(17)}${brCard(18)}${brCard(19)}</div>
         <div class="br-col"><h3>Semifinais</h3>${brCard(20)}${brCard(21)}</div>
@@ -1958,17 +1155,33 @@
 
     function renderSyncPanel() {
       const box = document.getElementById('sync-box');
-      if (!app.cloudOnline) {
-        box.className = 'sync-status-box local';
-        box.textContent = '📱 Modo local — ao subir este arquivo junto com o placares.json no GitHub Pages, a nuvem ativa automaticamente.';
-      } else if (!app.dirty) {
+      if (app.saving) { box.className = 'sync-status-box dirty'; box.textContent = '⏳ Salvando alterações em tempo real no Firebase...'; }
+      else if (app.saveError) { box.className = 'sync-status-box err'; box.textContent = '⚠️ ' + app.saveError; }
+      else if (app.dirty && app.isAdmin) { box.className = 'sync-status-box dirty'; box.textContent = '● Há alterações pendentes de envio para a nuvem.'; }
+      else if (app.cloudOnline) {
         box.className = 'sync-status-box ok';
-        box.textContent = `✓ Tudo sincronizado com a nuvem (última atualização às ${formatHHMM(app.cloudUpdatedAt)}).`;
-      } else {
-        const ch = countChangesVsCloud();
-        box.className = 'sync-status-box dirty';
-        box.textContent = `● Você tem ${ch || 'algumas'} alteração(ões) local(is) para publicar no GitHub.`;
-      }
+        box.textContent = app.cloudHasDoc ? `✓ Conectado ao vivo com o Firebase (última atualização às ${formatHHMM(app.cloudUpdatedAt)}).` : '✓ Conectado ao vivo com o Firebase — pronto para receber o primeiro placar!';
+      } else if (app.cloudError) { box.className = 'sync-status-box err'; box.textContent = '⚠️ ' + app.cloudError; }
+      else { box.className = 'sync-status-box local'; box.textContent = 'Conectando ao banco de dados em tempo real...'; }
+
+      document.getElementById('auth-title').textContent = app.isAdmin
+        ? `✅ Conectada como ${app.adminEmail}` : 'Modo Público (somente leitura)';
+      document.getElementById('auth-sub').textContent = app.isAdmin
+        ? (app.readOnly ? 'Tela travada para evitar toques acidentais. Destrave quando for lançar placares.' : 'Qualquer placar lançado atualiza na hora no celular de todas as jogadoras.')
+        : 'Todas as jogadoras acompanham os placares ao vivo. Apenas a organização pode editar.';
+      document.getElementById('btn-auth-login').classList.toggle('hidden', app.isAdmin);
+      document.getElementById('btn-auth-logout').classList.toggle('hidden', !app.isAdmin);
+      const bmt = document.getElementById('btn-mode-toggle');
+      bmt.classList.toggle('hidden', !app.isAdmin);
+      bmt.textContent = app.readOnly ? '✏️ Voltar a editar' : '👁️ Travar tela (Leitura)';
+
+      const ni = document.getElementById('notice-input');
+      ni.disabled = !canEditNow();
+      if (document.activeElement !== ni && ni.value !== app.notice) ni.value = app.notice;
+
+      document.getElementById('btn-sim').disabled = !canEditNow();
+      document.getElementById('btn-reset').disabled = !canEditNow();
+      document.getElementById('btn-import-json').disabled = !canEditNow();
       updateJsonPreview();
     }
 
@@ -1978,37 +1191,28 @@
     }
 
     /* ================= AÇÕES DE PLACAR ================= */
-    function markChanged() {
+    function markChanged(delayMs = 350) {
       app.updatedAt = new Date().toISOString();
-      app.dirty = true;
-      saveLocalDraft();
       renderAll();
+      scheduleCloudSave(delayMs);
     }
 
     function setScore(id, side, val) {
-      if (app.readOnly) return;
-      const sc = app.matches[id];
-      const key = side === 1 ? 's1' : 's2';
+      if (!canEditNow()) return;
+      const sc = app.matches[id], key = side === 1 ? 's1' : 's2';
       if (val === '' || val === null) sc[key] = null;
-      else {
-        const n = Math.floor(Number(val));
-        sc[key] = Number.isNaN(n) ? null : Math.max(0, Math.min(99, n));
-      }
-      // Se tentou 7x6 diretamente sem TB, mantém em 6x6 com alerta amigável
+      else { const n = Math.floor(Number(val)); sc[key] = Number.isNaN(n) ? null : Math.max(0, Math.min(99, n)); }
       if ((sc.s1 === 7 && sc.s2 === 6) || (sc.s1 === 6 && sc.s2 === 7)) {
         sc.s1 = 6; sc.s2 = 6;
         toast('Empate em 6×6! Escolha a dupla vencedora no painel de Tie-break abaixo.');
       }
-      if (!(sc.s1 === 6 && sc.s2 === 6)) {
-        sc.tbWinner = null; sc.tb1 = null; sc.tb2 = null;
-      }
-      markChanged();
+      if (!(sc.s1 === 6 && sc.s2 === 6)) { sc.tbWinner = null; sc.tb1 = null; sc.tb2 = null; }
+      markChanged(350);
     }
 
     function stepScore(id, side, delta) {
-      if (app.readOnly) return;
-      const sc = app.matches[id];
-      const key = side === 1 ? 's1' : 's2';
+      if (!canEditNow()) return;
+      const sc = app.matches[id], key = side === 1 ? 's1' : 's2';
       const cur = sc[key] === null ? 0 : sc[key];
       const next = Math.max(0, Math.min(7, cur + delta));
       if (delta > 0 && sc.s1 === 6 && sc.s2 === 6) {
@@ -2019,124 +1223,101 @@
     }
 
     function setTbWinner(id, w) {
-      if (app.readOnly) return;
+      if (!canEditNow()) return;
       app.matches[id].tbWinner = w;
-      markChanged();
+      markChanged(200);
       toast('Tie-break registrado! Placar oficial: 7×6.');
     }
 
     function setTbPts(id, field, val) {
-      if (app.readOnly) return;
+      if (!canEditNow()) return;
       const sc = app.matches[id];
       if (val === '' || val === null) sc[field] = null;
-      else {
-        const n = Math.floor(Number(val));
-        sc[field] = Number.isNaN(n) ? null : Math.max(0, Math.min(99, n));
-      }
-      if (sc.tb1 !== null && sc.tb2 !== null && sc.tb1 !== sc.tb2) {
-        sc.tbWinner = sc.tb1 > sc.tb2 ? 1 : 2;
-      }
-      markChanged();
+      else { const n = Math.floor(Number(val)); sc[field] = Number.isNaN(n) ? null : Math.max(0, Math.min(99, n)); }
+      if (sc.tb1 !== null && sc.tb2 !== null && sc.tb1 !== sc.tb2) sc.tbWinner = sc.tb1 > sc.tb2 ? 1 : 2;
+      markChanged(350);
     }
 
     function clearGame(id) {
-      if (app.readOnly) return;
+      if (!canEditNow()) return;
       app.matches[id] = emptyMatch();
-      markChanged();
+      markChanged(200);
       toast('Placar limpo.');
     }
 
     function setNotice(v) {
+      if (!canEditNow()) return;
       app.notice = v;
-      markChanged();
+      app.updatedAt = new Date().toISOString();
+      renderHeaderAndCloud();
+      scheduleCloudSave(600);
     }
 
-    /* ================= NUVEM: COPIAR, BAIXAR, IMPORTAR ================= */
-    async function copyPlacaresJson() {
-      const jsonStr = JSON.stringify(buildPayload(new Date().toISOString()), null, 2);
-      try {
-        await navigator.clipboard.writeText(jsonStr);
-        app.dirty = false;
-        saveLocalDraft();
-        renderAll();
-        toast('Copiado! Agora cole em placares.json no GitHub.');
-      } catch {
-        document.getElementById('copy-textarea').value = jsonStr;
-        openModal('copy-modal');
-      }
+    /* ================= BACKUP, IMPORTAÇÃO & LINKS ================= */
+    async function copyText(str, okMsg) {
+      try { await navigator.clipboard.writeText(str); toast(okMsg); }
+      catch { document.getElementById('copy-textarea').value = str; openModal('copy-modal'); }
     }
-
     function selectCopyTextarea() {
       const ta = document.getElementById('copy-textarea');
       ta.focus(); ta.select();
       try { document.execCommand('copy'); toast('Selecionado e copiado!'); } catch { toast('Toque em "Copiar" no menu do celular.'); }
     }
-
-    function downloadPlacaresJson() {
-      const jsonStr = JSON.stringify(buildPayload(new Date().toISOString()), null, 2);
-      const blob = new Blob([jsonStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'placares.json';
-      a.click(); URL.revokeObjectURL(url);
-      toast('Download de placares.json iniciado!');
+    function copyBackupJson() { copyText(JSON.stringify(buildPayload(), null, 2), 'Backup JSON copiado!'); }
+    function downloadBackupJson() {
+      const blob = new Blob([JSON.stringify(buildPayload(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'backup-bolao-play-delas.json'; a.click(); URL.revokeObjectURL(url);
+      toast('Download do backup iniciado!');
     }
-
     function openImportModal() {
+      if (!canEditNow()) { toast('Entre como organizadora para importar dados.'); return; }
       document.getElementById('import-textarea').value = '';
       openModal('import-modal');
     }
-
     function handleImportFile(ev) {
       const f = ev.target.files?.[0];
       if (!f) return;
       const r = new FileReader();
       r.onload = () => { document.getElementById('import-textarea').value = String(r.result || ''); };
-      r.readAsText(f);
-      ev.target.value = '';
+      r.readAsText(f); ev.target.value = '';
     }
-
     function applyImportText() {
+      if (!canEditNow()) return;
       const raw = document.getElementById('import-textarea').value.trim();
       if (!raw) { toast('Cole ou escolha um arquivo JSON primeiro.'); return; }
       try {
         const p = JSON.parse(raw);
         if (!p || !p.matches) throw new Error('inválido');
-        applyPayload(p, true);
-        saveLocalDraft();
+        applyPayload(p);
         closeModal('import-modal');
-        renderAll();
-        toast('JSON importado com sucesso!');
-      } catch {
-        toast('JSON inválido. Verifique se copiou tudo certinho.');
-      }
+        markChanged(0);
+        toast('Backup importado e enviado para a nuvem!');
+      } catch { toast('JSON inválido. Verifique se copiou tudo certinho.'); }
     }
 
     function askDiscardDraft() {
-      askConfirm('Puxar da nuvem?', 'Suas alterações locais não publicadas serão substituídas pelos dados do placares.json da nuvem.', 'Sim, substituir', () => {
-        app.dirty = false;
-        saveLocalDraft();
+      askConfirm('Descartar alterações locais?', 'As alterações ainda não enviadas serão descartadas e o placar voltará ao que está na nuvem.', 'Sim, descartar', () => {
+        clearTimeout(saveTimer);
+        app.dirty = false; app.saveError = '';
+        clearPendingCache();
         refreshFromCloud(true);
       });
     }
 
-    /* ================= MODO, NAVEGAÇÃO, TESTE & RESET ================= */
     function toggleMode() {
+      if (!app.isAdmin) { openLoginModal(); return; }
       app.readOnly = !app.readOnly;
       renderAll();
-      toast(app.readOnly ? '👁️ Modo Leitura ativado (toques travados).' : '✏️ Modo Organização ativado.');
+      toast(app.readOnly ? '👁️ Tela travada (Modo Leitura).' : '✏️ Modo Organização ativado.');
     }
-
-    async function copyAdminLink() {
-      const url = new URL(window.location.href);
-      url.searchParams.set('admin', '1');
-      try {
-        await navigator.clipboard.writeText(url.toString());
-        toast('Link da Organizadora (?admin=1) copiado!');
-      } catch {
-        document.getElementById('copy-textarea').value = url.toString();
-        openModal('copy-modal');
-      }
+    function copyPublicLink() {
+      const u = new URL(window.location.href); u.searchParams.delete('admin');
+      copyText(u.toString(), 'Link do grupo copiado! É só colar no WhatsApp.');
+    }
+    function copyAdminLink() {
+      const u = new URL(window.location.href); u.searchParams.set('admin', '1');
+      copyText(u.toString(), 'Link da Organizadora (?admin=1) copiado!');
     }
 
     function switchTab(tab) {
@@ -2144,7 +1325,6 @@
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function goToGame(id) {
       switchTab('jogos');
       if (app.view !== 'arena' && app.view !== 'grupo') {
@@ -2154,64 +1334,44 @@
       }
       setTimeout(() => {
         const el = document.getElementById(`game-${id}`);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          el.classList.add('pulse');
-          setTimeout(() => el.classList.remove('pulse'), 1500);
-        }
+        if (el) { el.scrollIntoView({ behavior:'smooth', block:'center' }); el.classList.add('pulse'); setTimeout(() => el.classList.remove('pulse'), 1500); }
       }, 90);
     }
 
-    function simulateTest() {
-      if (app.readOnly) { toast('Mude para Modo Organização para simular.'); return; }
-      const s = {
-        1:  { s1: 6, s2: 3 },
-        2:  { s1: 7, s2: 5 },
-        3:  { s1: 6, s2: 6, tbWinner: 1, tb1: 7, tb2: 5 },
-        4:  { s1: 4, s2: 6 },
-        5:  { s1: 6, s2: 2 },
-        6:  { s1: 6, s2: 4 },
-        7:  { s1: 5, s2: 7 },
-        8:  { s1: 6, s2: 1 },
-        9:  { s1: 6, s2: 4 },
-        10: { s1: 6, s2: 6, tbWinner: 2, tb1: 6, tb2: 8 },
-        11: { s1: 6, s2: 3 },
-        12: { s1: 6, s2: 2 },
-        13: { s1: 6, s2: 4 },
-        14: { s1: 7, s2: 5 },
-        15: { s1: 3, s2: 6 },
-        16: { s1: 6, s2: 2 },
-        17: { s1: 6, s2: 4 },
-        18: { s1: 7, s2: 5 },
-        19: { s1: 4, s2: 6 },
-        20: { s1: 6, s2: 6, tbWinner: 1, tb1: 7, tb2: 4 },
-        21: { s1: 6, s2: 3 },
-        22: { s1: 6, s2: 4 },
-        23: { s1: 6, s2: 6, tbWinner: 1, tb1: 9, tb2: 7 }
-      };
-      MATCHES.forEach(m => { app.matches[m.id] = normMatch(s[m.id]); });
-      app.notice = 'Simulação concluída! Final decidida no tie-break.';
-      document.getElementById('notice-input').value = app.notice;
-      markChanged();
-      toast('Simulação pronta (com 7×5 e 6×6 TB)! Confira Classificação e Chaveamento.');
+    function askSimulateTest() {
+      if (!canEditNow()) { toast('Entre como organizadora para simular.'); return; }
+      askConfirm('Simular placares ao vivo?', 'Como o tempo real está ligado, TODAS as pessoas que abrirem o link verão os resultados de teste até você zerar. Deseja continuar?', 'Sim, simular', () => {
+        const s = {
+          1:{s1:6,s2:3},2:{s1:7,s2:5},3:{s1:6,s2:6,tbWinner:1,tb1:7,tb2:5},4:{s1:4,s2:6},
+          5:{s1:6,s2:2},6:{s1:6,s2:4},7:{s1:5,s2:7},8:{s1:6,s2:1},9:{s1:6,s2:4},
+          10:{s1:6,s2:6,tbWinner:2,tb1:6,tb2:8},11:{s1:6,s2:3},12:{s1:6,s2:2},13:{s1:6,s2:4},
+          14:{s1:7,s2:5},15:{s1:3,s2:6},16:{s1:6,s2:2},17:{s1:6,s2:4},18:{s1:7,s2:5},
+          19:{s1:4,s2:6},20:{s1:6,s2:6,tbWinner:1,tb1:7,tb2:4},21:{s1:6,s2:3},
+          22:{s1:6,s2:4},23:{s1:6,s2:6,tbWinner:1,tb1:9,tb2:7}
+        };
+        MATCHES.forEach(m => { app.matches[m.id] = normMatch(s[m.id]); });
+        app.notice = 'Simulação concluída! Final decidida no tie-break.';
+        document.getElementById('notice-input').value = app.notice;
+        markChanged(0);
+        toast('Simulação publicada! Confira Classificação e Chaveamento.');
+      });
     }
 
     function askResetAll() {
-      if (app.readOnly) { toast('Mude para Modo Organização para zerar os placares.'); return; }
+      if (!canEditNow()) { toast('Entre como organizadora para zerar os placares.'); return; }
       resetStep = 1;
-      askConfirm('Zerar todos os placares?', 'Todos os 23 jogos serão apagados deste aparelho. Continuar?', 'Continuar', () => {
+      askConfirm('Zerar todos os placares?', 'Todos os 23 jogos serão apagados AO VIVO para todas as jogadoras. Continuar?', 'Continuar', () => {
         resetStep = 2;
-        askConfirm('Confirmação final', 'Tem certeza absoluta? Você pode baixar um placares.json antes de zerar.', 'Sim, zerar tudo', () => {
+        askConfirm('Confirmação final', 'Tem certeza absoluta? Você pode baixar um backup JSON antes de zerar.', 'Sim, zerar tudo', () => {
           MATCHES.forEach(m => { app.matches[m.id] = emptyMatch(); });
           app.notice = '';
           document.getElementById('notice-input').value = '';
-          markChanged();
-          toast('Placares zerados.');
+          markChanged(0);
+          toast('Placares zerados ao vivo.');
         });
       });
     }
 
-    // Eventos de abas e filtros
     document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
     document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
       app.view = c.dataset.view;
@@ -2219,15 +1379,57 @@
       renderGames(getAllStandings());
     }));
 
-    // Inicialização
     initEmptyMatches();
-    const initialDraft = loadLocalDraft();
-    if (initialDraft && initialDraft.payload) {
-      applyPayload(initialDraft.payload, Boolean(initialDraft.dirty));
-    }
-    if (URL_ADMIN) app.readOnly = false;
+    const cached = loadRemoteCache();
+    if (cached && cached.matches) { applyPayload(cached); app.cloudUpdatedAt = cached.updatedAt || null; }
     renderAll();
-    refreshFromCloud(false);
+  </script>
+
+  <script type="module">
+    try {
+      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+      const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+      const { getFirestore, doc, getDoc, setDoc, onSnapshot } = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDNrVfgQ3Zwstc7UlhxsLhDK7eekTAswBU",
+        authDomain: "bolao-play-delas-yorrane.firebaseapp.com",
+        projectId: "bolao-play-delas-yorrane",
+        storageBucket: "bolao-play-delas-yorrane.firebasestorage.app",
+        messagingSenderId: "110249694586",
+        appId: "1:110249694586:web:837c8aa1133a03366072c3",
+        measurementId: "G-ND8GW7BG55"
+      };
+
+      const fbApp = initializeApp(firebaseConfig);
+      const auth = getAuth(fbApp);
+      const db = getFirestore(fbApp);
+      const stateRef = doc(db, 'bolao', 'estado');
+      let unsub = null;
+
+      window.__fb = {
+        start({ onSnapshot: onSnap, onError, onAuth }) {
+          if (unsub) unsub();
+          unsub = onSnapshot(
+            stateRef,
+            (snap) => onSnap(snap.exists() ? snap.data() : null, snap.exists(), snap.metadata),
+            (err) => onError(err)
+          );
+          onAuthStateChanged(auth, (user) => onAuth(user));
+        },
+        signIn: (email, pass) => signInWithEmailAndPassword(auth, email, pass),
+        signOut: () => signOut(auth),
+        saveState: (payload) => setDoc(stateRef, payload),
+        async fetchState() {
+          const snap = await getDoc(stateRef);
+          return { exists: snap.exists(), data: snap.exists() ? snap.data() : null };
+        }
+      };
+      if (typeof window.onFirebaseModuleReady === 'function') window.onFirebaseModuleReady();
+    } catch (err) {
+      console.error('Firebase init error:', err);
+      if (typeof window.onFirebaseModuleFail === 'function') window.onFirebaseModuleFail();
+    }
   </script>
 </body>
 </html>
